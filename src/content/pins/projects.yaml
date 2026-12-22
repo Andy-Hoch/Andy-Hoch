@@ -1,0 +1,8 @@
+label:
+  en: Projects
+  de: Projekte
+target: "#projects"
+icon: grid
+order: 1
+desktop: { x: 20, y: 47, stem: 13 }
+mobile: { x: 25, y: 43, stem: 9 }

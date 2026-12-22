@@ -1,0 +1,94 @@
+import type { CollectionEntry } from 'astro:content';
+
+export type Lang = 'en' | 'de';
+
+export const social = {
+  linkedin: 'https://www.linkedin.com/in/andreas-hoch/',
+  github: 'https://github.com/Andy-Hoch',
+};
+
+export const t = {
+  en: {
+    title: 'Andreas Hoch · Tag Management Expert & Web Developer',
+    description: 'Portfolio of Andreas Hoch: tag management, analytics and web development.',
+    headline: ['Tag Management Expert', '& Web Developer'],
+    intro: "Hi, I'm Andy. Let's improve the internet, one step at a time.",
+    skip: 'Skip to content',
+    home: 'Home',
+    menu: 'Menu',
+    contact: 'Contact',
+    close: 'Close',
+    switchTo: 'Deutsch',
+    email: 'hello@andy-hoch.me',
+    allProjects: 'All projects',
+    projects: 'Projects',
+    projectsIntro: "Things I've built, on my own and in teams.",
+    blog: 'Blog',
+    blogIntro: 'Notes on tag management, analytics and web development.',
+    blogEmpty: 'The first articles are on their way.',
+    allPosts: 'All articles',
+    backToBlog: 'All articles',
+    draft: 'Draft',
+    more: { kicker: 'Coming soon', title: 'Something new.', text: "I'm still working on this. Check back soon." },
+    about: {
+      kicker: 'About me',
+      title: ['Technical depth.', 'Digital strategy.'],
+      text: 'I work at Credera Germany, designing tracking setups with Google Tag Manager, Ensighten and data layers. I also build web applications from the database to the interface.',
+      cta: 'Say hi',
+    },
+    contactText: 'Got a question, a project or an idea? Write to me.',
+    legal: [
+      { label: 'Imprint', url: '/law-stuff/imprint.html' },
+      { label: 'Privacy', url: '/law-stuff/privacy.html' },
+    ],
+  },
+  de: {
+    title: 'Andreas Hoch · Tag-Management-Experte & Webentwickler',
+    description: 'Portfolio von Andreas Hoch: Tag Management, Analytics und Webentwicklung.',
+    headline: ['Tag-Management-Experte', '& Webentwickler'],
+    intro: 'Hi, ich bin Andy. Lass uns das Internet besser machen, Schritt für Schritt.',
+    skip: 'Zum Inhalt springen',
+    home: 'Startseite',
+    menu: 'Menü',
+    contact: 'Kontakt',
+    close: 'Schließen',
+    switchTo: 'English',
+    email: 'hallo@andy-hoch.me',
+    allProjects: 'Alle Projekte',
+    projects: 'Projekte',
+    projectsIntro: 'Was ich gebaut habe, allein und im Team.',
+    blog: 'Blog',
+    blogIntro: 'Notizen zu Tag Management, Analytics und Webentwicklung.',
+    blogEmpty: 'Die ersten Artikel sind unterwegs.',
+    allPosts: 'Alle Artikel',
+    backToBlog: 'Alle Artikel',
+    draft: 'Entwurf',
+    more: { kicker: 'Bald mehr', title: 'Hier entsteht etwas.', text: 'Daran arbeite ich noch. Schau bald wieder vorbei.' },
+    about: {
+      kicker: 'Über mich',
+      title: ['Technische Tiefe.', 'Digitale Strategie.'],
+      text: 'Ich arbeite bei Credera Germany und konzipiere Tracking-Setups mit Google Tag Manager, Ensighten und Data Layern. Außerdem baue ich Webanwendungen von der Datenbank bis zur Oberfläche.',
+      cta: 'Sag Hallo',
+    },
+    contactText: 'Du hast eine Frage, ein Projekt oder eine Idee? Schreib mir.',
+    legal: [
+      { label: 'Impressum', url: '/law-stuff/impressum.html' },
+      { label: 'Datenschutz', url: '/law-stuff/datenschutz.html' },
+    ],
+  },
+} as const;
+
+export const root = (lang: Lang) => (lang === 'de' ? '/de/' : '/');
+
+/** Sections and pages of this site exist per language, so prefix them. */
+export function resolveTarget(target: string, lang: Lang) {
+  return target.startsWith('http') ? target : root(lang) + target.replace(/^\//, '');
+}
+
+export const formatDate = (date: Date, lang: Lang) =>
+  date.toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+
+export const byDate = (a: CollectionEntry<'blog'>, b: CollectionEntry<'blog'>) =>
+  b.data.date.getTime() - a.data.date.getTime();
+
+export const isVisible = (post: CollectionEntry<'blog'>) => import.meta.env.DEV || !post.data.draft;

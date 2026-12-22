@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+import { social, t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+---
+<dialog id="contact" aria-labelledby="contact-title">
+  <form method="dialog"><button class="close" aria-label={s.close}><Icon name="close" /></button></form>
+  <h2 id="contact-title">{s.contact}</h2>
+  <p>{s.contactText}</p>
+  <ul>
+    <li><a href={`mailto:${s.email}`}>{s.email}<Icon name="arrow" /></a></li>
+    <li><a href={social.linkedin}>LinkedIn<Icon name="arrow" /></a></li>
+    <li><a href={social.github}>GitHub<Icon name="arrow" /></a></li>
+  </ul>
+</dialog>

@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import portrait from '../assets/profile-andy.jpg';
+import Base from '../layouts/Base.astro';
+import Scene from './Scene.astro';
+import Pin from './Pin.astro';
+import ProjectBody from './ProjectBody.astro';
+import DeviceFrame from './DeviceFrame.astro';
+import PostList from './PostList.astro';
+import Footer from './Footer.astro';
+import Icon from './Icon.astro';
+import { byDate, isVisible, root, t, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const MAX_PINS = 5;
+const pins = (await getCollection('pins')).sort((a, b) => a.data.order - b.data.order).slice(0, MAX_PINS);
+const projects = (await getCollection('projects', (p) => p.id.startsWith(`${lang}/`) && p.data.featured))
+  .sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection('blog', isVisible)).sort(byDate).slice(0, 3);
+// Where the camera looks in each project chapter: -1 is left, 1 is right.
+const look = [-0.9, 0.9, -0.3];
+---
+<Base lang={lang} title={s.title} description={s.description} alternate={root(lang === 'de' ? 'en' : 'de')} theme="scene">
+  <Scene slot="backdrop" />
+
+  <section class="chapter hero" data-look="0" data-zoom="1.06" data-shade="0">
+    <ul class="pins">{pins.map((pin) => <Pin pin={pin} lang={lang} />)}</ul>
+    <div class="hero-text">
+      <h1>{s.headline[0]}<br />{s.headline[1]}</h1>
+      <p class="lead">{s.intro}</p>
+    </div>
+  </section>
+
+  <div id="projects">
+    {projects.map((project, i) => (
+      <section class="chapter project" data-look={look[i % look.length]} data-zoom="1.35" data-shade="1">
+        <div>
+          <ProjectBody project={project} />
+          {i === projects.length - 1 && <a class="button" href={`${root(lang)}projects/`}>{s.allProjects}</a>}
+        </div>
+        <DeviceFrame project={project} />
+      </section>
+    ))}
+  </div>
+
+  <section class="chapter" id="blog" data-look="0.5" data-zoom="1.25" data-shade="1">
+    <div class="column">
+      <p class="kicker">{s.blog}</p>
+      <h2>{s.blogIntro}</h2>
+      <PostList posts={posts} lang={lang} />
+      {posts.length > 0 && <a class="button" href={`${root(lang)}blog/`}>{s.allPosts}</a>}
+    </div>
+  </section>
+
+  <section class="chapter" id="more" data-look="-0.6" data-zoom="1.3" data-shade="1">
+    <div class="column">
+      <p class="kicker">{s.more.kicker}</p>
+      <h2>{s.more.title}</h2>
+      <p class="lead">{s.more.text}</p>
+    </div>
+  </section>
+
+  <section class="chapter closing" id="about" data-look="0" data-zoom="1.06" data-shade="1">
+    <div class="column">
+      <Image class="portrait" src={portrait} alt="Andreas Hoch" width={96} height={96} densities={[1, 2]} />
+      <p class="kicker">{s.about.kicker}</p>
+      <h2>{s.about.title[0]}<br />{s.about.title[1]}</h2>
+      <p class="lead">{s.about.text}</p>
+      <a class="button" href={`mailto:${s.email}`} data-contact>{s.about.cta}<Icon name="arrow" /></a>
+    </div>
+    <Footer lang={lang} />
+  </section>
+</Base>
+<script src="../scripts/camera.ts"></script>

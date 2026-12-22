@@ -1,0 +1,91 @@
+---
+/**
+ * The full-screen backdrop. To use your own picture, save it as
+ * src/assets/scene.jpg (or .png, .webp, .avif). It then replaces the drawing.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+const pictures = import.meta.glob<{ default: ImageMetadata }>('/src/assets/scene.{jpg,jpeg,png,webp,avif}', { eager: true });
+const picture = Object.values(pictures)[0]?.default;
+
+// Fixed seed, so every build draws the same landscape.
+let seed = 11;
+const random = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const between = (min: number, max: number) => min + random() * (max - min);
+
+function ridge(base: number, height: number, step: number, floor: number) {
+  let path = `M-20 ${floor}L-20 ${base}`;
+  for (let x = 0; x <= 1640; x += step) path += `L${x} ${Math.round(base - random() * height)}`;
+  return `${path}L1640 ${floor}Z`;
+}
+function hill(base: number, amplitude: number, phase: number, floor: number) {
+  let path = `M-20 ${floor}`;
+  for (let x = -20; x <= 1640; x += 40) {
+    path += `L${x} ${Math.round(base + Math.sin(x / 210 + phase) * amplitude + Math.sin(x / 83 + phase * 2) * amplitude * 0.3)}`;
+  }
+  return `${path}L1640 ${floor}Z`;
+}
+function firs(count: number, from: number, to: number, base: number, min: number, max: number) {
+  let path = '';
+  for (let i = 0; i < count; i++) {
+    const x = between(from, to);
+    const h = between(min, max);
+    const w = h * 0.2;
+    const y = base + between(-6, 8);
+    for (const [top, width] of [[1, 0.55], [0.74, 0.8], [0.46, 1]]) {
+      path += `M${Math.round(x)} ${Math.round(y - h * top)}l${Math.round(w * width)} ${Math.round(h * 0.46)}h${-2 * Math.round(w * width)}z`;
+    }
+  }
+  return path;
+}
+const glints = Array.from({ length: 46 }, () => {
+  const y = between(612, 880);
+  const spread = 40 + (y - 600) * 0.75;
+  return { x: Math.round(1080 + between(-spread, spread)), y: Math.round(y), w: Math.round(between(14, 80)), d: between(0, 5).toFixed(1) };
+});
+const cloud = 'M0 40c-26 0-34-30-8-36 2-26 40-34 54-14 18-22 58-14 62 12 30-4 40 38 8 38z';
+---
+<div class="scene" id="scene" aria-hidden="true">
+  <div class="scene-camera">
+    {picture ? (
+      <Image src={picture} alt="" widths={[960, 1600, 2400]} sizes="110vw" loading="eager" fetchpriority="high" />
+    ) : (
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop offset="0" stop-color="#23466f" /><stop offset=".34" stop-color="#5f8db0" />
+            <stop offset=".56" stop-color="#f1c27c" /><stop offset=".68" stop-color="#feae00" />
+          </linearGradient>
+          <linearGradient id="lake" x2="0" y2="1">
+            <stop offset="0" stop-color="#d9a566" /><stop offset=".22" stop-color="#55808a" /><stop offset="1" stop-color="#12343d" />
+          </linearGradient>
+          <linearGradient id="far" x2="0" y2="1"><stop offset="0" stop-color="#5f7f9e" /><stop offset="1" stop-color="#c79f7e" /></linearGradient>
+          <linearGradient id="mid" x2="0" y2="1"><stop offset="0" stop-color="#3c6272" /><stop offset="1" stop-color="#7f8a72" /></linearGradient>
+          <radialGradient id="glow"><stop offset="0" stop-color="#fff3cf" /><stop offset=".25" stop-color="#ffd98a" stop-opacity=".7" /><stop offset="1" stop-color="#ffd98a" stop-opacity="0" /></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="url(#sky)" />
+        <circle cx="1080" cy="455" r="330" fill="url(#glow)" /><circle cx="1080" cy="455" r="44" fill="#fff6dc" />
+        <g fill="#fff" class="clouds">
+          <path d={cloud} transform="translate(180 170) scale(1.7)" opacity=".5" />
+          <path d={cloud} transform="translate(730 110) scale(1.1)" opacity=".38" />
+          <path d={cloud} transform="translate(1270 200) scale(1.9)" opacity=".42" />
+        </g>
+        <path d={ridge(470, 170, 95, 620)} fill="url(#far)" />
+        <path d={ridge(525, 110, 70, 620)} fill="url(#mid)" />
+        <path d={hill(560, 22, 1, 620)} fill="#345b52" />
+        <path d={firs(70, 0, 1600, 606, 26, 58)} fill="#25483f" />
+        <rect y="600" width="1600" height="300" fill="url(#lake)" />
+        <g fill="#ffe3a3">{glints.map((g) => <rect class="glint" x={g.x - g.w / 2} y={g.y} width={g.w} height="2.5" rx="1" style={`animation-delay:-${g.d}s`} />)}</g>
+        <g class="boat" transform="translate(400 0)"><path d="M612 668h74l-14 18h-46z" fill="#4a2e22" /><path d="M646 596v68h-30zM652 606l28 58h-28z" fill="#fffefb" /></g>
+        <g class="birds" fill="none" stroke="#1c3340" stroke-width="2.5" stroke-linecap="round">
+          <path d="M520 250q9-9 16 0q8-9 17 0M566 226q7-7 12 0q6-7 13 0M600 262q6-6 10 0q6-6 11 0" />
+        </g>
+        <path d={hill(850, 20, 4, 900)} fill="#122b2b" />
+        <path d={firs(9, -20, 210, 885, 190, 380)} fill="#0f2626" />
+        <path d={firs(9, 1400, 1620, 885, 190, 400)} fill="#0f2626" />
+      </svg>
+    )}
+  </div>
+  <div class="scene-shade"></div>
+</div>

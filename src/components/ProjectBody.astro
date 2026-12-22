@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+interface Props { project: CollectionEntry<'projects'>; heading?: 'h2' | 'h3' }
+const { project, heading: Heading = 'h2' } = Astro.props;
+const { title, kicker, summary, tags, links } = project.data;
+---
+<div class="project-body">
+  <p class="kicker">{kicker}</p>
+  <Heading>{title}</Heading>
+  <p class="lead">{summary}</p>
+  <ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>
+  {links.length > 0 && (
+    <p class="links">{links.map((l) => <a class="visit" href={l.url}>{l.label}<Icon name="arrow" /></a>)}</p>
+  )}
+</div>

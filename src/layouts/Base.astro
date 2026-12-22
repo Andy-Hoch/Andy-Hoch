@@ -1,0 +1,66 @@
+---
+import '@fontsource-variable/inter-tight/wght.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ContactDialog from '../components/ContactDialog.astro';
+import { t, type Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Address of the same page in the other language. */
+  alternate: string;
+  /** Set to false when "alternate" is not a translation of this page. */
+  translated?: boolean;
+  theme?: 'scene' | 'paper';
+}
+const { lang, title, description, alternate, translated = true, theme = 'paper' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const other = lang === 'de' ? 'en' : 'de';
+---
+<!doctype html>
+<html lang={lang} class={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {translated && <link rel="alternate" hreflang={lang} href={canonical} />}
+    {translated && <link rel="alternate" hreflang={other} href={new URL(alternate, Astro.site)} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content={theme === 'scene' ? '#23466f' : '#fffefb'} />
+    <link rel="icon" type="image/png" href="/media/favicon-96x96.png" />
+  </head>
+  <body>
+    <a class="skip" href="#content">{t[lang].skip}</a>
+    <slot name="backdrop" />
+    <Header lang={lang} alternate={alternate} />
+    <main id="content"><slot /></main>
+    {theme === 'paper' && <Footer lang={lang} />}
+    <ContactDialog lang={lang} />
+    <script>
+      const dialog = document.querySelector<HTMLDialogElement>('#contact')!;
+      const menu = document.querySelector<HTMLDetailsElement>('.menu')!;
+      document.addEventListener('click', (event) => {
+        const target = event.target as Element;
+        if (target.closest('[data-contact]')) {
+          event.preventDefault();
+          dialog.showModal();
+        }
+        if (target === dialog) dialog.close();
+        if (!target.closest('.menu summary')) menu.open = false;
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menu.open) {
+          menu.open = false;
+          menu.querySelector('summary')!.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

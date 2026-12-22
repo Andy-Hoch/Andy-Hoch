@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import { resolveTarget, root, t, type Lang } from '../i18n';
+interface Props { lang: Lang; alternate: string }
+const { lang, alternate } = Astro.props;
+const s = t[lang];
+const pins = (await getCollection('pins')).sort((a, b) => a.data.order - b.data.order);
+const links = pins.map((p) => ({ label: p.data.label[lang], href: resolveTarget(p.data.target, lang) }));
+const INLINE = 3;
+const other: Lang = lang === 'de' ? 'en' : 'de';
+---
+<header class="site-header">
+  <a class="brand" href={root(lang)}><b>Andreas</b> Hoch</a>
+  <nav aria-label={s.menu}>
+    {links.slice(0, INLINE).map((l) => <a class="inline" href={l.href}>{l.label}</a>)}
+    <details class:list={['menu', { 'has-more': links.length > INLINE }]}>
+      <summary>{s.menu}</summary>
+      <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </details>
+    <a href={alternate} hreflang={other} lang={other} aria-label={s.switchTo}>{other.toUpperCase()}</a>
+    <a class="button small" href={`mailto:${s.email}`} data-contact>{s.contact}</a>
+  </nav>
+</header>

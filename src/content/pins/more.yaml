@@ -1,0 +1,9 @@
+# Platzhalter: Name hier ändern, Text des Abschnitts in src/i18n.ts ("more").
+label:
+  en: Coming soon
+  de: Bald mehr
+target: "#more"
+icon: spark
+order: 3
+desktop: { x: 80, y: 46, stem: 13 }
+mobile: { x: 74, y: 47, stem: 9 }

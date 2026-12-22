@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostList from './PostList.astro';
+import { byDate, isVisible, root, t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const posts = (await getCollection('blog', isVisible)).sort(byDate);
+---
+<Base lang={lang} title={`${s.blog} · Andreas Hoch`} description={s.blogIntro} alternate={`${root(lang === 'de' ? 'en' : 'de')}blog/`}>
+  <div class="page narrow">
+    <h1>{s.blog}</h1>
+    <p class="lead">{s.blogIntro}</p>
+    <PostList posts={posts} lang={lang} />
+  </div>
+</Base>

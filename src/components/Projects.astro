@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectBody from './ProjectBody.astro';
+import DeviceFrame from './DeviceFrame.astro';
+import { root, t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const projects = (await getCollection('projects', (p) => p.id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order);
+---
+<Base lang={lang} title={`${s.projects} · Andreas Hoch`} description={s.projectsIntro} alternate={`${root(lang === 'de' ? 'en' : 'de')}projects/`}>
+  <div class="page">
+    <h1>{s.projects}</h1>
+    <p class="lead">{s.projectsIntro}</p>
+    {projects.map((p) => <article class="project"><ProjectBody project={p} /><DeviceFrame project={p} /></article>)}
+  </div>
+</Base>

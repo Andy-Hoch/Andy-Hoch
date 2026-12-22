@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, t, type Lang } from '../i18n';
+interface Props { posts: CollectionEntry<'blog'>[]; lang: Lang }
+const { posts, lang } = Astro.props;
+---
+{posts.length === 0 ? <p class="lead">{t[lang].blogEmpty}</p> : (
+  <ul class="posts">
+    {posts.map((p) => (
+      <li><a href={`/blog/${p.id}/`} hreflang={p.data.lang}>
+        <small>{formatDate(p.data.date, lang)} · {p.data.lang.toUpperCase()}{p.data.draft && ` · ${t[lang].draft}`}</small>
+        <strong lang={p.data.lang}>{p.data.title}</strong>
+        <span lang={p.data.lang}>{p.data.description}</span>
+      </a></li>
+    ))}
+  </ul>
+)}

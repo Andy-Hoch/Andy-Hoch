@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, isVisible, root, t } from '../../i18n';
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', isVisible);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { lang, title, description, date } = post.data;
+const { Content } = await render(post);
+---
+<Base lang={lang} title={`${title} · Andreas Hoch`} description={description} alternate={`${root(lang === 'de' ? 'en' : 'de')}blog/`} translated={false}>
+  <article class="page narrow">
+    <p><a class="back" href={`${root(lang)}blog/`}>← {t[lang].backToBlog}</a></p>
+    <h1>{title}</h1>
+    <p class="lead"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time></p>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>

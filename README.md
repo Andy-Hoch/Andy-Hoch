@@ -16,4 +16,4 @@ Hey, I'm Andy. I build web applications and data-driven digital infrastructures,
 B.A. Media Management, Rheinische Fachhochschule Köln (2014–2017)
 
 📫 **Let's connect**:
-[LinkedIn](https://www.linkedin.com/in/andreas-hoch/) · [hello@andy-hoch.me](mailto:gleitet.foyers_0u@icloud.com)
+[LinkedIn](https://www.linkedin.com/in/andreas-hoch/) · [hello@andy-hoch.me](mailto:hello@andy-hoch.me)
