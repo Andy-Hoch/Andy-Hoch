@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { categoryNames } from './categories';
 import { iconNames } from './icons';
 
 const localized = z.object({ en: z.string(), de: z.string() });
@@ -51,6 +52,8 @@ const blog = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     lang: z.enum(['en', 'de']),
+    /** Any number of keys from src/categories.ts. */
+    categories: z.array(z.enum(categoryNames)).default([]),
     /** Drafts are only visible with "npm run dev". */
     draft: z.boolean().default(false),
   }),

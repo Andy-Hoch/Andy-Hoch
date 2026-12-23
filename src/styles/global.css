@@ -97,7 +97,10 @@ div.scene { position: fixed; z-index: -1; overflow: hidden; --zoom: 1; --pan: 0%
 .project { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: clamp(28px, 5vw, 90px); }
 .chapter.project > div:first-child, .project-body { display: grid; justify-items: start; gap: 20px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tags li { padding: 3px 11px; border: 1px solid color-mix(in srgb, var(--fg) 40%, transparent); border-radius: 100px; font-size: 0.85rem; }
+.tags li, .tags a { padding: 3px 11px; border: 1px solid color-mix(in srgb, var(--fg) 40%, transparent); border-radius: 100px; font-size: 0.85rem; }
+.tags li:has(a) { padding: 0; border: 0; }
+.tags a { display: block; padding: 8px 16px; font-size: 0.92rem; font-weight: 550; text-decoration: none; }
+.tags a[aria-current] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 .links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
 .visit { display: inline-flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid currentColor; font-weight: 550; text-decoration: none; }
 .visit svg { transition: transform 0.35s var(--ease); }
@@ -142,7 +145,8 @@ dialog li a { display: flex; justify-content: space-between; align-items: center
 .close { position: absolute; top: 20px; right: 20px; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgb(19 30 32 / 0.08); color: inherit; cursor: pointer; }
 
 @media (hover: hover) {
-  .button:hover, .pin a:hover .pill { background: var(--hover); color: var(--white); color: lab(from var(--hover) calc((50 - l) * 1000) 0 0); }
+  .tags a:hover { border-color: var(--hover); }
+  .button:hover, .pin a:hover .pill, .tags a:hover { background: var(--hover); color: var(--white); color: lab(from var(--hover) calc((50 - l) * 1000) 0 0); }
   /* Links that lie directly on the photo get a solid background, because it can be light or dark there. */
   .scene .brand:hover, .scene .site-header nav > a:not(.button):hover, .menu summary:hover { background: var(--white); color: var(--ink); box-shadow: 0 0 0 9px var(--white); border-radius: 1px; clip-path: inset(-9px round 100px); }
   .pin a:hover .pill { transform: translateY(-3px); }

@@ -28,6 +28,8 @@ export const t = {
     blogEmpty: 'The first articles are on their way.',
     allPosts: 'All articles',
     backToBlog: 'All articles',
+    filter: 'Filter by category',
+    all: 'All',
     draft: 'Draft',
     more: { kicker: 'Coming soon', title: 'Something new.', text: "I'm still working on this. Check back soon." },
     about: {
@@ -62,6 +64,8 @@ export const t = {
     blogEmpty: 'Die ersten Artikel sind unterwegs.',
     allPosts: 'Alle Artikel',
     backToBlog: 'Alle Artikel',
+    filter: 'Nach Kategorie filtern',
+    all: 'Alle',
     draft: 'Entwurf',
     more: { kicker: 'Bald mehr', title: 'Hier entsteht etwas.', text: 'Daran arbeite ich noch. Schau bald wieder vorbei.' },
     about: {

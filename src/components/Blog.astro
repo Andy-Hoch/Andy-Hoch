@@ -2,16 +2,43 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PostList from './PostList.astro';
+import { categories, categoryNames } from '../categories';
 import { byDate, isVisible, root, t, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t[lang];
 const posts = (await getCollection('blog', isVisible)).sort(byDate);
+const used = categoryNames.filter((name) => posts.some((post) => post.data.categories.includes(name)));
 ---
 <Base lang={lang} title={`${s.blog} · Andreas Hoch`} description={s.blogIntro} alternate={`${root(lang === 'de' ? 'en' : 'de')}blog/`}>
   <div class="page narrow">
     <h1>{s.blog}</h1>
     <p class="lead">{s.blogIntro}</p>
+    {used.length > 1 && (
+      <nav id="filter" aria-label={s.filter} hidden>
+        <ul class="tags">
+          <li><a href="#all">{s.all}</a></li>
+          {used.map((name) => <li><a href={`#${name}`}>{categories[name][lang]}</a></li>)}
+        </ul>
+      </nav>
+    )}
     <PostList posts={posts} lang={lang} />
   </div>
 </Base>
+<script>
+  // The address holds the choice, so it can be shared and the back button works.
+  const filter = document.querySelector<HTMLElement>('#filter');
+  if (filter) {
+    const links = [...filter.querySelectorAll('a')];
+    const posts = document.querySelectorAll<HTMLElement>('[data-categories]');
+    const apply = () => {
+      const chosen = links.find((link) => link.hash === location.hash) ?? links[0];
+      const category = chosen.hash.slice(1);
+      links.forEach((link) => link === chosen ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current'));
+      posts.forEach((post) => { post.hidden = chosen !== links[0] && !post.dataset.categories!.split(' ').includes(category); });
+    };
+    addEventListener('hashchange', apply);
+    apply();
+    filter.hidden = false;
+  }
+</script>
