@@ -1,7 +1,7 @@
 :root {
   --ink: #131e20;
   --white: #fffefb;
-  --accent: #feae00;
+  --accent: #007fff;
   --edge: clamp(20px, 4.7vw, 104px);
   --glide: cubic-bezier(0.45, 0, 0.15, 1);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
