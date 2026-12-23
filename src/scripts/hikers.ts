@@ -1,5 +1,6 @@
 /** Small hikers on the path along the lake. */
 import { hiding, path } from '../scene';
+import { animate } from './loop';
 
 type Hiker = { start: number; way: 1 | -1; jacket: string; pack: string; trousers: string; size: number; pole?: boolean; pace: number };
 const hikers: Hiker[] = [
@@ -67,13 +68,7 @@ export function startHikers(canvas: HTMLCanvasElement) {
   }
 
   function draw(seconds: number) {
-    const ratio = Math.min(devicePixelRatio, 2);
-    const width = Math.round(canvas.clientWidth * ratio);
-    const rows = Math.round(canvas.clientHeight * ratio);
-    if (canvas.width !== width || canvas.height !== rows) {
-      canvas.width = width;
-      canvas.height = rows;
-    }
+    const { width, height: rows } = canvas;
     const full = rows / (bottom - top);
     ctx!.clearRect(0, 0, width, rows);
     for (const hiker of hikers) {
@@ -92,14 +87,5 @@ export function startHikers(canvas: HTMLCanvasElement) {
     for (const [l, t, r, b] of hiding) ctx!.clearRect(l * width, (t - top) * full, (r - l) * width, (b - t) * full);
   }
 
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame = 0;
-  const loop = (now: number) => {
-    draw(now / 1000);
-    if (!still.matches) frame = requestAnimationFrame(loop);
-  };
-  const restart = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(loop); };
-  still.addEventListener('change', restart);
-  addEventListener('resize', () => { if (still.matches) restart(); });
-  restart();
+  animate({ canvas, width: (css) => css * Math.min(devicePixelRatio, 2), draw });
 }

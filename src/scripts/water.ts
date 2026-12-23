@@ -1,5 +1,6 @@
 /** Lets the lake in the background picture move. A shader gently shifts the pixels of the picture. */
 import { waterTop } from '../scene';
+import { animate, quality } from './loop';
 
 const vertex = `#version 300 es
 in vec2 corner; out vec2 at;
@@ -76,26 +77,15 @@ export function startWater(world: HTMLElement, canvas: HTMLCanvasElement) {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
   };
 
-  let frame = 0;
-  function draw(now: number) {
-    frame = requestAnimationFrame(draw);
-    const scale = Math.min(devicePixelRatio, 1.5);
-    const width = Math.round(canvas.clientWidth * scale);
-    const rows = Math.round(canvas.clientHeight * scale);
-    if (canvas.width !== width || canvas.height !== rows) {
-      canvas.width = width;
-      canvas.height = rows;
-      gl!.viewport(0, 0, width, rows);
-    }
-    gl!.uniform1f(clock, (now / 1000) % 3600);
+  function draw(seconds: number) {
+    gl!.viewport(0, 0, canvas.width, canvas.height);
+    gl!.uniform1f(clock, seconds % 3600);
     gl!.drawArrays(gl!.TRIANGLE_STRIP, 0, 4);
   }
 
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   function toggle() {
-    cancelAnimationFrame(frame);
     canvas.hidden = still.matches;
-    if (!still.matches) frame = requestAnimationFrame(draw);
   }
 
   const mask = new Image();
@@ -106,7 +96,8 @@ export function startWater(world: HTMLElement, canvas: HTMLCanvasElement) {
     // The browser may load a larger version after the window grows.
     picture.addEventListener('load', () => upload(0, picture));
     still.addEventListener('change', toggle);
-    canvas.addEventListener('webglcontextlost', () => { cancelAnimationFrame(frame); canvas.hidden = true; });
+    canvas.addEventListener('webglcontextlost', () => { canvas.hidden = true; });
     toggle();
+    animate({ canvas, width: (css) => Math.min(css * Math.min(devicePixelRatio, 1.5), quality > 1 ? 2000 : 900), draw });
   }, () => { /* Without the images the picture simply stays still. */ });
 }

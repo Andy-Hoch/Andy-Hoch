@@ -1,5 +1,6 @@
 /** A few dark birds that cross the sky. They only turn around outside the picture. */
 import { skyBottom } from '../scene';
+import { animate } from './loop';
 
 type Bird = { y: number; span: number; way: 1 | -1; crossing: number; pause: number; start: number };
 // y: height, span: wings, both as a fraction of the picture width. crossing, pause: seconds.
@@ -11,6 +12,7 @@ const birds: Bird[] = [
 ];
 /** How far outside the picture a crossing starts and ends. */
 const MARGIN = 0.03;
+const ASPECT = 1.5;
 
 function locate(bird: Bird, seconds: number) {
   const done = ((seconds + bird.start * bird.crossing) % (bird.crossing + bird.pause)) / bird.crossing;
@@ -25,8 +27,12 @@ function locate(bird: Bird, seconds: number) {
 export function startBirds(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d');
   if (!ctx || !skyBottom) return;
-  canvas.style.top = '0';
-  canvas.style.height = `${skyBottom * 100}%`;
+  // The canvas only covers the strip the birds fly in. Their heights are fractions of the
+  // picture width, the strip needs fractions of its height.
+  const top = Math.max(0, Math.min(...birds.map((bird) => bird.y)) - 0.02);
+  const bottom = Math.min(skyBottom / ASPECT, Math.max(...birds.map((bird) => bird.y)) + 0.02);
+  canvas.style.top = `${top * ASPECT * 100}%`;
+  canvas.style.height = `${(bottom - top) * ASPECT * 100}%`;
 
   /** Seen from the side and slightly below: one wing reaches up, the other one away. */
   function wing(size: number, reach: number) {
@@ -38,13 +44,7 @@ export function startBirds(canvas: HTMLCanvasElement) {
   }
 
   function draw(seconds: number) {
-    const ratio = Math.min(devicePixelRatio, 2);
-    const width = Math.round(canvas.clientWidth * ratio);
-    const rows = Math.round(canvas.clientHeight * ratio);
-    if (canvas.width !== width || canvas.height !== rows) {
-      canvas.width = width;
-      canvas.height = rows;
-    }
+    const { width, height: rows } = canvas;
     ctx!.clearRect(0, 0, width, rows);
     ctx!.fillStyle = '#141c26';
     for (const bird of birds) {
@@ -58,7 +58,7 @@ export function startBirds(canvas: HTMLCanvasElement) {
       const beat = Math.sin(seconds * 15 + bird.start * 40) * beating;
       ctx!.save();
       ctx!.globalAlpha = 0.55 + bird.span * 28;
-      ctx!.translate(at.x * width, at.y * width);
+      ctx!.translate(at.x * width, (at.y - top) * width);
       ctx!.rotate(heading);
       if (Math.cos(heading) < 0) ctx!.scale(1, -1);
       wing(size, -0.42 - beat * 0.2);
@@ -77,14 +77,5 @@ export function startBirds(canvas: HTMLCanvasElement) {
     }
   }
 
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame = 0;
-  const loop = (now: number) => {
-    draw(now / 1000);
-    if (!still.matches) frame = requestAnimationFrame(loop);
-  };
-  const restart = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(loop); };
-  still.addEventListener('change', restart);
-  addEventListener('resize', () => { if (still.matches) restart(); });
-  restart();
+  animate({ canvas, width: (css) => css * Math.min(devicePixelRatio, 2), draw });
 }

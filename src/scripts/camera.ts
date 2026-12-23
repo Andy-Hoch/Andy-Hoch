@@ -6,19 +6,25 @@
  * Do not build this on native scrolling with scroll-snap: Safari on iPhone and
  * iPad jumps back to an old snap point whenever its toolbar changes size.
  */
+import { rest } from './loop';
+
 const scene = document.querySelector<HTMLElement>('#scene')!;
 const stops = [...document.querySelectorAll<HTMLElement>('.stop')];
 const chapters = stops.map((stop) => stop.querySelector<HTMLElement>('.chapter')!);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-const root = document.documentElement;
 
 let active = -1;
 function show(index: number) {
   const next = Math.max(0, Math.min(chapters.length - 1, index));
   if (next === active) return;
+  if (active >= 0) rest(1400); // As long as the camera moves.
   active = next;
   chapters.forEach((chapter, i) => chapter.classList.toggle('active', i === active));
   chapters[active].scrollTop = 0;
+  // Prepare the pictures of the neighbours, so that the next change does not have to wait for them.
+  for (const near of [chapters[active + 1], chapters[active - 1]]) {
+    near?.querySelectorAll('img').forEach((image) => image.decode().catch(() => { /* Loads when it is shown. */ }));
+  }
 
   const { look, zoom, shade } = chapters[active].dataset;
   scene.style.setProperty('--shade', shade!);
@@ -129,10 +135,31 @@ document.addEventListener('keydown', (event) => {
   event.preventDefault();
 }, { capture: true });
 
+// The backdrop and the pins follow the mouse a little. Both glide after it, once per
+// frame. Set on the two elements directly: a CSS variable on the root would restyle the page.
 if (matchMedia('(hover: hover)').matches) {
+  const moved = document.querySelectorAll<HTMLElement>('.scene-camera, .pins');
+  const goal = { x: 0, y: 0 };
+  const at = { x: 0, y: 0 };
+  let before = 0;
+  let gliding = false;
+  const glide = (now: number) => {
+    const share = 1 - Math.exp(-Math.min(now - before, 50) / 90);
+    before = now;
+    at.x += (goal.x - at.x) * share;
+    at.y += (goal.y - at.y) * share;
+    gliding = Math.hypot(goal.x - at.x, goal.y - at.y) > 0.05;
+    if (!gliding) Object.assign(at, goal);
+    for (const element of moved) element.style.translate = `${at.x.toFixed(2)}px ${at.y.toFixed(2)}px`;
+    if (gliding) requestAnimationFrame(glide);
+  };
   addEventListener('pointermove', (event) => {
-    if (still.matches) return;
-    root.style.setProperty('--px', (event.clientX / innerWidth - 0.5).toFixed(3));
-    root.style.setProperty('--py', (event.clientY / innerHeight - 0.5).toFixed(3));
+    if (still.matches || event.pointerType === 'touch') return;
+    goal.x = (event.clientX / innerWidth - 0.5) * -14;
+    goal.y = (event.clientY / innerHeight - 0.5) * -10;
+    if (gliding) return;
+    gliding = true;
+    before = performance.now();
+    requestAnimationFrame(glide);
   }, { passive: true });
 }
