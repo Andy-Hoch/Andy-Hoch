@@ -26,7 +26,7 @@ const look = [-0.9, 0.9, -0.3];
 <Base lang={lang} title={s.title} description={s.description} alternate={root(lang === 'de' ? 'en' : 'de')} theme="scene">
   <Scene slot="backdrop" />
 
-  <div class="stop"><section class="chapter hero" data-look="0" data-zoom="1.06" data-shade="0">
+  <div class="stop"><section class="chapter hero" data-look="0" data-zoom="1" data-shade="0">
     <ul class="pins">{pins.map((pin) => <Pin pin={pin} lang={lang} />)}</ul>
     <div class="hero-text">
       <h1>{s.headline[0]}<br />{s.headline[1]}</h1>

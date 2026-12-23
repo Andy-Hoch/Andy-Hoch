@@ -6,7 +6,7 @@ interface Props { pin: CollectionEntry<'pins'>; lang: Lang }
 const { pin, lang } = Astro.props;
 const { desktop: d, mobile: m, label, icon, target } = pin.data;
 ---
-<li class="pin" style={`--x:${d.x}%;--y:${d.y}%;--stem:${d.stem}svh;--mx:${m.x}%;--my:${m.y}%;--mstem:${m.stem}svh`}>
+<li class="pin" style={`--x:${d.x / 100};--y:${d.y / 100};--stem:${d.stem}svh;--mx:${m.x / 100};--my:${m.y / 100};--mstem:${m.stem}svh`}>
   <a href={resolveTarget(target, lang)}>
     <span class="pill"><Icon name={icon} />{label[lang]}</span>
     <span class="stem"></span>

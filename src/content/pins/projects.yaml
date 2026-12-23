@@ -4,5 +4,5 @@ label:
 target: "#projects"
 icon: grid
 order: 1
-desktop: { x: 20, y: 47, stem: 13 }
-mobile: { x: 25, y: 43, stem: 9 }
+desktop: { x: 16, y: 38, stem: 13 }
+mobile: { x: 49, y: 45, stem: 9 }

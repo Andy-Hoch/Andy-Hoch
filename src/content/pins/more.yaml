@@ -5,5 +5,5 @@ label:
 target: "#more"
 icon: spark
 order: 3
-desktop: { x: 80, y: 46, stem: 13 }
-mobile: { x: 74, y: 47, stem: 9 }
+desktop: { x: 81, y: 43, stem: 13 }
+mobile: { x: 66, y: 48, stem: 9 }

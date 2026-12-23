@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 import { iconNames } from './icons';
 
 const localized = z.object({ en: z.string(), de: z.string() });
-/** Position of the dot in percent of the screen, plus the length of the line above it. */
+/** Position of the dot in percent of the background picture, plus the length of the line above it. */
 const position = z.object({
   x: z.number().min(0).max(100),
   y: z.number().min(0).max(100),

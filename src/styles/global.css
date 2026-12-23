@@ -53,9 +53,14 @@ h2 { font-size: clamp(2.1rem, 4.6vw, 4rem); }
 
 /* Backdrop */
 .scene-camera, .scene-shade, div.scene { position: absolute; inset: 0; }
-div.scene { position: fixed; z-index: -1; overflow: hidden; --zoom: 1.06; --pan: 0%; --shade: 0; }
-.scene-camera { inset: -10px; translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -10px); transform: translate3d(var(--pan), 0, 0) scale(var(--zoom)); transition: transform 1.4s var(--glide); will-change: transform; }
-.scene-camera > * { width: 100%; height: 100%; object-fit: cover; }
+div.scene { position: fixed; z-index: -1; overflow: hidden; --zoom: 1; --pan: 0%; --shade: 0; }
+.scene-camera { height: 100lvh; translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -10px); transform: translate3d(var(--pan), 0, 0) scale(var(--zoom)); transition: transform 1.4s var(--glide); will-change: transform; }
+/* The picture always covers the screen plus 10px for the parallax. Pins use the same numbers. */
+:root { --ww: max(100vw + 20px, 150lvh + 30px); --wx: calc((100vw + 20px - var(--ww)) * var(--fx, 0.5) - 10px); --wy: calc((100lvh + 20px - var(--ww) / 1.5) * var(--fy, 0.5) - 10px); }
+.world { position: absolute; left: var(--wx); top: var(--wy); width: var(--ww); aspect-ratio: 3 / 2; }
+.world > img, .world > svg { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.world canvas { position: absolute; left: 0; width: 100%; }
+#water { bottom: 0; }
 .scene-shade { background: linear-gradient(20deg, rgb(8 26 33 / 0.85) 8%, transparent 58%); }
 .scene-shade::after { content: ''; position: absolute; inset: 0; opacity: var(--shade); transition: opacity 0.9s ease; background: linear-gradient(90deg, rgb(8 26 33 / 0.86), rgb(8 26 33 / 0.5)); }
 .clouds { animation: drift 90s ease-in-out infinite alternate; }
@@ -77,12 +82,12 @@ div.scene { position: fixed; z-index: -1; overflow: hidden; --zoom: 1.06; --pan:
 .hero { align-content: end; padding-bottom: clamp(48px, 12vh, 120px); }
 .hero-text { display: grid; gap: 20px; }
 .pins { position: absolute; inset: 0; transform: translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -10px), 0); }
-.pin { position: absolute; left: var(--x); top: var(--y); }
+.pin { position: absolute; left: clamp(90px, var(--wx) + var(--x) * var(--ww), 100vw - 90px); top: calc(var(--wy) + var(--y) * var(--ww) / 1.5); }
 .pin a { position: absolute; bottom: -10px; left: 0; transform: translateX(-50%); display: grid; justify-items: center; text-decoration: none; }
 .pill { display: flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 100px; background: var(--white); color: var(--ink); font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; box-shadow: 0 6px 24px rgb(2 22 28 / 0.22); transition: transform 0.35s var(--ease), background 0.2s; }
-.stem { width: 1.5px; height: var(--stem); background: rgb(255 254 251 / 0.85); }
-.dot { width: 20px; height: 20px; margin-top: -4px; border-radius: 50%; border: 5px solid transparent; background: var(--white) padding-box; box-shadow: 0 0 0 1.5px rgb(255 254 251 / 0.8); position: relative; }
-.dot::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--white); animation: pulse 2.8s var(--ease) infinite; }
+.stem { width: 1.5px; height: var(--stem); background: rgb(255 254 251 / 0.95); box-shadow: 0 0 6px rgb(2 22 28 / 0.55); }
+.dot { width: 20px; height: 20px; margin-top: -4px; border-radius: 50%; background: radial-gradient(circle, var(--white) 4.5px, rgb(2 22 28 / 0.5) 5.5px); box-shadow: 0 0 0 1.5px var(--white), 0 0 14px 3px rgb(2 22 28 / 0.55); position: relative; }
+.dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--white); animation: pulse 2.8s var(--ease) infinite; }
 @keyframes pulse { from { transform: scale(1); opacity: 0.8; } to { transform: scale(2.3); opacity: 0; } }
 
 /* Projects */
@@ -145,8 +150,6 @@ dialog li a { display: flex; justify-content: space-between; align-items: center
   .site-header { padding-top: 18px; }
   .site-header .inline { display: none; }
   .menu:not(.has-more) { display: block; }
-  .pin { left: var(--mx); top: var(--my); }
-  .stem { height: var(--mstem); }
   .boat { display: none; }
   .pill { padding: 10px 14px; font-size: 0.95rem; }
   .chapter { padding-top: 84px; padding-bottom: 28px; }
@@ -158,6 +161,10 @@ dialog li a { display: flex; justify-content: space-between; align-items: center
   .chapter.project .lead { font-size: 1rem; line-height: 1.4; }
   .chapter .device.browser { justify-self: center; width: min(100%, 46svh); }
   .chapter .device.none img { max-height: 28svh; }
+}
+
+@media (max-width: 800px), (max-aspect-ratio: 1) {
+  .pin { --x: var(--mx) !important; --y: var(--my) !important; --stem: var(--mstem) !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

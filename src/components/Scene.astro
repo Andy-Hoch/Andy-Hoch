@@ -2,12 +2,16 @@
 /**
  * The full-screen backdrop. To use your own picture, save it as
  * src/assets/scene.jpg (or .png, .webp, .avif). It then replaces the drawing.
+ * Water and hikers are fitted to the picture in src/scene.ts.
  */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
+import { focus, waterTop } from '../scene';
 
 const pictures = import.meta.glob<{ default: ImageMetadata }>('/src/assets/scene.{jpg,jpeg,png,webp,avif}', { eager: true });
 const picture = Object.values(pictures)[0]?.default;
+const masks = import.meta.glob<{ default: ImageMetadata }>('/src/assets/scene-water.png', { eager: true });
+const mask = Object.values(masks)[0]?.default;
 
 // Fixed seed, so every build draws the same landscape.
 let seed = 11;
@@ -47,9 +51,13 @@ const glints = Array.from({ length: 46 }, () => {
 const cloud = 'M0 40c-26 0-34-30-8-36 2-26 40-34 54-14 18-22 58-14 62 12 30-4 40 38 8 38z';
 ---
 <div class="scene" id="scene" aria-hidden="true">
-  <div class="scene-camera">
+  <div class="scene-camera"><div class="world">
     {picture ? (
-      <Image src={picture} alt="" widths={[960, 1600, 2400]} sizes="110vw" loading="eager" fetchpriority="high" />
+      <Fragment>
+        <Image src={picture} alt="" width={2400} widths={[1200, 1600, 2400]} sizes="max(100vw, 150vh)" quality={60} loading="eager" fetchpriority="high" />
+        {mask && <canvas id="water" data-mask={mask.src} style={`height:${(1 - waterTop) * 100}%`}></canvas>}
+        <canvas id="hikers"></canvas>
+      </Fragment>
     ) : (
       <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
         <defs>
@@ -86,6 +94,15 @@ const cloud = 'M0 40c-26 0-34-30-8-36 2-26 40-34 54-14 18-22 58-14 62 12 30-4 40
         <path d={firs(9, 1400, 1620, 885, 190, 400)} fill="#0f2626" />
       </svg>
     )}
-  </div>
+  </div></div>
   <div class="scene-shade"></div>
 </div>
+<style is:inline set:html={`:root { --fx: ${focus.x}; --fy: ${focus.y}; }`}></style>
+<script>
+  import { startWater } from '../scripts/water';
+  import { startHikers } from '../scripts/hikers';
+  const water = document.querySelector<HTMLCanvasElement>('#water');
+  const hikers = document.querySelector<HTMLCanvasElement>('#hikers');
+  if (water) startWater(water.parentElement!, water);
+  if (hikers) startHikers(hikers);
+</script>

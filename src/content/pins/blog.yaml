@@ -4,5 +4,5 @@ label:
 target: "#blog"
 icon: pen
 order: 2
-desktop: { x: 50, y: 43, stem: 18 }
-mobile: { x: 50, y: 34, stem: 13 }
+desktop: { x: 48, y: 36, stem: 15 }
+mobile: { x: 58, y: 34, stem: 12 }
