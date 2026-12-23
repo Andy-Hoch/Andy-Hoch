@@ -3,6 +3,6 @@ label:
   de: Projekte
 target: "#projects"
 icon: grid
-order: 1
-desktop: { x: 16, y: 38, stem: 13 }
+order: 2
+desktop: { x: 48, y: 36, stem: 15 }
 mobile: { x: 49, y: 45, stem: 9 }

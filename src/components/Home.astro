@@ -34,6 +34,15 @@ const look = [-0.9, 0.9, -0.3];
     </div>
   </section></div>
 
+  <div class="stop" id="blog"><section class="chapter" data-look="0.5" data-zoom="1.25" data-shade="1">
+    <div class="column">
+      <p class="kicker">{s.blog}</p>
+      <h2>{s.blogIntro}</h2>
+      <PostList posts={posts} lang={lang} />
+      {posts.length > 0 && <a class="button" href={`${root(lang)}blog/`}>{s.allPosts}</a>}
+    </div>
+  </section></div>
+
   <div id="projects">
     {projects.map((project, i) => (
       <div class="stop"><section class="chapter project" data-look={look[i % look.length]} data-zoom="1.35" data-shade="1">
@@ -46,16 +55,7 @@ const look = [-0.9, 0.9, -0.3];
     ))}
   </div>
 
-  <div class="stop" id="blog"><section class="chapter" data-look="0.5" data-zoom="1.25" data-shade="1">
-    <div class="column">
-      <p class="kicker">{s.blog}</p>
-      <h2>{s.blogIntro}</h2>
-      <PostList posts={posts} lang={lang} />
-      {posts.length > 0 && <a class="button" href={`${root(lang)}blog/`}>{s.allPosts}</a>}
-    </div>
-  </section></div>
-
-  <div class="stop" id="more"><section class="chapter" data-look="-0.6" data-zoom="1.3" data-shade="1">
+  <div class="stop" id="more"><section class="chapter" data-look="0.6" data-zoom="1.3" data-shade="1">
     <div class="column">
       <p class="kicker">{s.more.kicker}</p>
       <h2>{s.more.title}</h2>
