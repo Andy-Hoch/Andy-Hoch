@@ -1,45 +1,62 @@
-/** Pans and darkens the backdrop while scrolling from chapter to chapter. */
+/**
+ * The start page is a fixed stage. The page itself only scrolls through empty
+ * stops, and the chapter that belongs to the current stop fades in, in place,
+ * while the camera moves across the backdrop.
+ */
 const scene = document.querySelector<HTMLElement>('#scene')!;
-const chapters = [...document.querySelectorAll<HTMLElement>('.chapter')];
+const stops = [...document.querySelectorAll<HTMLElement>('.stop')];
+const chapters = stops.map((stop) => stop.querySelector<HTMLElement>('.chapter')!);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const root = document.documentElement;
 
-let stops: { top: number; look: number; zoom: number; shade: number }[] = [];
+let active = -1;
 let frame = 0;
 
-function measure() {
-  stops = chapters.map((el) => ({
-    top: el.getBoundingClientRect().top + scrollY,
-    look: Number(el.dataset.look),
-    zoom: Number(el.dataset.zoom),
-    shade: Number(el.dataset.shade),
-  }));
-  request();
-}
-
-function draw() {
+function update() {
   frame = 0;
-  let i = stops.findLastIndex((s) => s.top <= scrollY + 1);
-  if (i < 0) i = 0;
-  const from = stops[i];
-  const to = stops[i + 1] ?? from;
-  const linear = to === from ? 0 : Math.min(1, Math.max(0, (scrollY - from.top) / (to.top - from.top)));
-  const t = linear * linear * (3 - 2 * linear);
-  const mix = (a: number, b: number) => a + (b - a) * t;
+  const distance = stops.map((stop) => Math.abs(stop.getBoundingClientRect().top));
+  const next = distance.indexOf(Math.min(...distance));
+  if (next === active) return;
+  active = next;
+  chapters.forEach((chapter, i) => chapter.classList.toggle('active', i === active));
+  chapters[active].scrollTop = 0;
 
-  scene.style.setProperty('--shade', String(mix(from.shade, to.shade)));
-  if (still.matches) return;
-  const zoom = mix(from.zoom, to.zoom);
+  const { look, zoom, shade } = chapters[active].dataset;
+  scene.style.setProperty('--shade', shade!);
+  scene.style.setProperty('--zoom', zoom!);
   // Never pan further than the zoom covers, so no edge becomes visible.
-  scene.style.setProperty('--zoom', String(zoom));
-  scene.style.setProperty('--pan', `${-mix(from.look, to.look) * ((zoom - 1) / 2) * 90}%`);
+  scene.style.setProperty('--pan', `${-Number(look) * ((Number(zoom) - 1) / 2) * 90}%`);
 }
 
-const request = () => { frame ||= requestAnimationFrame(draw); };
-
+const request = () => { frame ||= requestAnimationFrame(update); };
 addEventListener('scroll', request, { passive: true });
-new ResizeObserver(measure).observe(document.body);
-addEventListener('resize', measure);
+addEventListener('resize', request);
+
+/** Shows the chapter named in the address, also after "back" and on arrival from another page. */
+function showAddressed() {
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  if (target) target.scrollIntoView();
+  else scrollTo(0, 0);
+}
+history.scrollRestoration = 'manual';
+addEventListener('popstate', showAddressed);
+showAddressed();
+update();
+
+function toStart() {
+  if (location.hash) history.pushState(null, '', location.pathname);
+  scrollTo(0, 0);
+}
+document.querySelector('.brand')!.addEventListener('click', (event) => {
+  const { metaKey, ctrlKey, shiftKey } = event as MouseEvent;
+  if (metaKey || ctrlKey || shiftKey) return;
+  event.preventDefault();
+  toStart();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !document.querySelector('dialog[open], .menu[open]')) toStart();
+}, { capture: true });
+
 if (matchMedia('(hover: hover)').matches) {
   addEventListener('pointermove', (event) => {
     if (still.matches) return;
@@ -47,7 +64,3 @@ if (matchMedia('(hover: hover)').matches) {
     root.style.setProperty('--py', (event.clientY / innerHeight - 0.5).toFixed(3));
   }, { passive: true });
 }
-still.addEventListener('change', () => {
-  for (const name of ['--zoom', '--pan']) scene.style.removeProperty(name);
-  request();
-});

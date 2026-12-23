@@ -5,4 +5,4 @@ target: "#blog"
 icon: pen
 order: 2
 desktop: { x: 50, y: 43, stem: 18 }
-mobile: { x: 55, y: 34, stem: 13 }
+mobile: { x: 50, y: 34, stem: 13 }

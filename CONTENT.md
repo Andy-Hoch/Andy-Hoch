@@ -9,6 +9,7 @@ Lokal starten: `npm install`, dann `npm run dev` und <http://localhost:4321> öf
 | Neuer Artikel | Datei in `src/content/blog/`. Mit `draft: true` nur lokal sichtbar. |
 | Texte der Startseite | `src/i18n.ts` |
 | Eigenes Hintergrundbild | Als `src/assets/scene.jpg` speichern (mindestens 2400 px breit), danach die Positionen in `src/content/pins/` anpassen. |
+| Neues Kapitel auf der Startseite | In `src/components/Home.astro` einen Block `<div class="stop" id="name">` kopieren. Ein Button mit `target: "#name"` blendet es ein. |
 | Neues Icon | `src/icons.ts` |
 
 Alles in `public/` wird unverändert ausgeliefert, auch die älteren Seiten.

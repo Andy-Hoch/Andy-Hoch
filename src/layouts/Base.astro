@@ -34,6 +34,7 @@ const other = lang === 'de' ? 'en' : 'de';
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content={theme === 'scene' ? '#23466f' : '#fffefb'} />
+    {theme === 'scene' && <script is:inline>document.documentElement.classList.add('staged');</script>}
     <link rel="icon" type="image/png" href="/media/favicon-96x96.png" />
   </head>
   <body>

@@ -3,6 +3,7 @@
   --white: #fffefb;
   --accent: #feae00;
   --edge: clamp(20px, 4.7vw, 104px);
+  --glide: cubic-bezier(0.45, 0, 0.15, 1);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --fg: var(--ink);
   --bg: var(--white);
@@ -13,7 +14,7 @@
   background: var(--bg);
 }
 .scene { --fg: var(--white); --bg: var(--ink); }
-html.scene { scroll-snap-type: y proximity; scroll-behavior: smooth; }
+html.staged { scroll-snap-type: y mandatory; scrollbar-width: none; }
 
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p, ul { margin: 0; padding: 0; }
@@ -53,10 +54,10 @@ h2 { font-size: clamp(2.1rem, 4.6vw, 4rem); }
 /* Backdrop */
 .scene-camera, .scene-shade, div.scene { position: absolute; inset: 0; }
 div.scene { position: fixed; z-index: -1; overflow: hidden; --zoom: 1.06; --pan: 0%; --shade: 0; }
-.scene-camera { inset: -10px; transform: translate3d(calc(var(--pan) + var(--px, 0) * -14px), calc(var(--py, 0) * -10px), 0) scale(var(--zoom)); will-change: transform; }
+.scene-camera { inset: -10px; translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -10px); transform: translate3d(var(--pan), 0, 0) scale(var(--zoom)); transition: transform 1.4s var(--glide); will-change: transform; }
 .scene-camera > * { width: 100%; height: 100%; object-fit: cover; }
 .scene-shade { background: linear-gradient(20deg, rgb(8 26 33 / 0.85) 8%, transparent 58%); }
-.scene-shade::after { content: ''; position: absolute; inset: 0; opacity: var(--shade); background: linear-gradient(90deg, rgb(8 26 33 / 0.86), rgb(8 26 33 / 0.5)); }
+.scene-shade::after { content: ''; position: absolute; inset: 0; opacity: var(--shade); transition: opacity 0.9s ease; background: linear-gradient(90deg, rgb(8 26 33 / 0.86), rgb(8 26 33 / 0.5)); }
 .clouds { animation: drift 90s ease-in-out infinite alternate; }
 .birds { animation: fly 48s linear infinite; }
 .boat { animation: sail 60s ease-in-out infinite alternate; }
@@ -67,7 +68,11 @@ div.scene { position: fixed; z-index: -1; overflow: hidden; --zoom: 1.06; --pan:
 @keyframes glint { 50% { opacity: 0.15; } }
 
 /* Chapters */
-.chapter { position: relative; min-height: 100svh; padding: 120px var(--edge) 72px; scroll-snap-align: start; display: grid; align-content: center; }
+.chapter { position: relative; min-height: 100svh; padding: 120px var(--edge) 72px; display: grid; align-content: safe center; }
+/* With JavaScript the chapters lie on top of each other and fade in place. The empty stops do the scrolling. */
+.staged .stop { height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; }
+.staged .chapter { position: fixed; inset: 0 0 auto; height: 100svh; min-height: 0; overflow: hidden auto; scrollbar-width: none; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s 0.3s; }
+.staged .chapter.active { opacity: 1; visibility: visible; transition: opacity 0.7s ease 0.3s, visibility 0s 0.3s; }
 .column { display: grid; justify-items: start; gap: 20px; max-width: 760px; }
 .hero { align-content: end; padding-bottom: clamp(48px, 12vh, 120px); }
 .hero-text { display: grid; gap: 20px; }
@@ -144,13 +149,17 @@ dialog li a { display: flex; justify-content: space-between; align-items: center
   .stem { height: var(--mstem); }
   .boat { display: none; }
   .pill { padding: 10px 14px; font-size: 0.95rem; }
-  .chapter { padding-top: 96px; }
+  .chapter { padding-top: 84px; padding-bottom: 28px; }
   .chapter.project, .page article.project { grid-template-columns: minmax(0, 1fr); }
   .project .device { order: -1; }
-  .chapter .device.none img { max-height: 38svh; }
+  .chapter.project { gap: 20px; }
+  .chapter.project > div:first-child, .chapter .project-body { gap: 12px; }
+  .chapter.project h2 { font-size: 2rem; }
+  .chapter.project .lead { font-size: 1rem; line-height: 1.4; }
+  .chapter .device.browser { justify-self: center; width: min(100%, 46svh); }
+  .chapter .device.none img { max-height: 28svh; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.scene { scroll-behavior: auto; scroll-snap-type: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
