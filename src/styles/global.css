@@ -2,6 +2,8 @@
   --ink: #131e20;
   --white: #fffefb;
   --accent: #007fff;
+  /* Hovered buttons: a deeper accent, with black or white text, whichever is easier to read on it. */
+  --hover: color-mix(in srgb, var(--accent), black 35%);
   --edge: clamp(20px, 4.7vw, 104px);
   --glide: cubic-bezier(0.45, 0, 0.15, 1);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -138,10 +140,12 @@ dialog li a { display: flex; justify-content: space-between; align-items: center
 .close { position: absolute; top: 20px; right: 20px; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgb(19 30 32 / 0.08); color: inherit; cursor: pointer; }
 
 @media (hover: hover) {
-  .button:hover, .pin a:hover .pill { background: var(--accent); color: var(--ink); }
+  .button:hover, .pin a:hover .pill { background: var(--hover); color: var(--white); color: lab(from var(--hover) calc((50 - l) * 1000) 0 0); }
+  /* Links that lie directly on the photo get a solid background, because it can be light or dark there. */
+  .scene .brand:hover, .scene .site-header nav > a:not(.button):hover, .menu summary:hover { background: var(--white); color: var(--ink); box-shadow: 0 0 0 9px var(--white); border-radius: 1px; clip-path: inset(-9px round 100px); }
   .pin a:hover .pill { transform: translateY(-3px); }
   .visit:hover svg { transform: translate(3px, -3px); }
-  .posts a:hover strong, .site-header nav > a:not(.button):hover, .site-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .posts a:hover strong, html:not(.scene) .site-header nav > a:not(.button):hover, .site-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .menu li a:hover { background: rgb(19 30 32 / 0.07); }
 }
 
