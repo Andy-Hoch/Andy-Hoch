@@ -24,11 +24,23 @@ const other = lang === 'de' ? 'en' : 'de';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {lang === 'de' && translated && (
+      <script is:inline define:vars={{ alternate }}>
+        // English browsers get the English page, unless the visitor picked a language before.
+        // Search engines stay, otherwise they would never see the German page.
+        let language = navigator.languages?.[0] ?? navigator.language;
+        try { language = localStorage.getItem('language') ?? language; } catch {}
+        if (/^en\b/i.test(language) && !/bot|crawl|spider/i.test(navigator.userAgent)) {
+          location.replace(alternate + location.search + location.hash);
+        }
+      </script>
+    )}
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {translated && <link rel="alternate" hreflang={lang} href={canonical} />}
     {translated && <link rel="alternate" hreflang={other} href={new URL(alternate, Astro.site)} />}
+    {translated && <link rel="alternate" hreflang="x-default" href={new URL(lang === 'de' ? canonical : alternate, Astro.site)} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -49,6 +61,10 @@ const other = lang === 'de' ? 'en' : 'de';
       const menu = document.querySelector<HTMLDetailsElement>('.menu')!;
       document.addEventListener('click', (event) => {
         const target = event.target as Element;
+        const language = target.closest<HTMLElement>('[data-language]')?.dataset.language;
+        if (language) {
+          try { localStorage.setItem('language', language); } catch { /* Private mode: the choice is not kept. */ }
+        }
         if (target.closest('[data-contact]')) {
           event.preventDefault();
           dialog.showModal();

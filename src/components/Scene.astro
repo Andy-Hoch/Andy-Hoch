@@ -2,7 +2,7 @@
 /**
  * The full-screen backdrop. To use your own picture, save it as
  * src/assets/scene.jpg (or .png, .webp, .avif). It then replaces the drawing.
- * Water and hikers are fitted to the picture in src/scene.ts.
+ * Water, hikers and birds are fitted to the picture in src/scene.ts.
  */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
@@ -57,6 +57,7 @@ const cloud = 'M0 40c-26 0-34-30-8-36 2-26 40-34 54-14 18-22 58-14 62 12 30-4 40
         <Image src={picture} alt="" width={2400} widths={[1200, 1600, 2400]} sizes="max(100vw, 150vh)" quality={60} loading="eager" fetchpriority="high" />
         {mask && <canvas id="water" data-mask={mask.src} style={`height:${(1 - waterTop) * 100}%`}></canvas>}
         <canvas id="hikers"></canvas>
+        <canvas id="birds"></canvas>
       </Fragment>
     ) : (
       <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
@@ -101,8 +102,11 @@ const cloud = 'M0 40c-26 0-34-30-8-36 2-26 40-34 54-14 18-22 58-14 62 12 30-4 40
 <script>
   import { startWater } from '../scripts/water';
   import { startHikers } from '../scripts/hikers';
+  import { startBirds } from '../scripts/birds';
   const water = document.querySelector<HTMLCanvasElement>('#water');
   const hikers = document.querySelector<HTMLCanvasElement>('#hikers');
   if (water) startWater(water.parentElement!, water);
   if (hikers) startHikers(hikers);
+  const birds = document.querySelector<HTMLCanvasElement>('#birds');
+  if (birds) startBirds(birds);
 </script>

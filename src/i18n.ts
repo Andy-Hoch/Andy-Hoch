@@ -78,7 +78,8 @@ export const t = {
   },
 } as const;
 
-export const root = (lang: Lang) => (lang === 'de' ? '/de/' : '/');
+/** German is the default, English lives below /en/. */
+export const root = (lang: Lang) => (lang === 'en' ? '/en/' : '/');
 
 /** Sections and pages of this site exist per language, so prefix them. */
 export function resolveTarget(target: string, lang: Lang) {

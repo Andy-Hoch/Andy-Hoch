@@ -8,8 +8,10 @@ Lokal starten: `npm install`, dann `npm run dev` und <http://localhost:4321> öf
 | Neues Projekt | Datei in `src/content/projects/en/` und `de/`, Bild in `src/assets/projects/`. `featured: true` gibt ihm ein Kapitel auf der Startseite. |
 | Neuer Artikel | Datei in `src/content/blog/`. Mit `draft: true` nur lokal sichtbar. |
 | Texte der Startseite | `src/i18n.ts` |
-| Anderes Hintergrundbild | `src/assets/scene.jpg` ersetzen (mindestens 2400 px breit). Danach die Positionen in `src/content/pins/` (Prozent des Bildes) und `src/scene.ts` (Ausschnitt, Weg der Wanderer) anpassen. `src/assets/scene-water.png` markiert das Wasser in Weiß; ohne die Datei gibt es keine Wellen. |
+| Anderes Hintergrundbild | `src/assets/scene.jpg` ersetzen (mindestens 2400 px breit). Danach die Positionen in `src/content/pins/` (Prozent des Bildes) und `src/scene.ts` (Ausschnitt, Weg der Wanderer, Himmel für die Vögel) anpassen. `src/assets/scene-water.png` markiert das Wasser in Weiß; ohne die Datei gibt es keine Wellen. |
 | Neues Kapitel auf der Startseite | In `src/components/Home.astro` einen Block `<div class="stop" id="name">` kopieren. Ein Button mit `target: "#name"` blendet es ein. |
 | Neues Icon | `src/icons.ts` |
+
+Deutsch ist die Standardsprache und liegt unter `/`, Englisch unter `/en/`. Ist der Browser auf Englisch gestellt, öffnet sich automatisch die englische Seite, außer jemand hat die Sprache oben rechts selbst gewählt. Artikel erscheinen nur in der Sprache, in der sie geschrieben sind.
 
 Alles in `public/` wird unverändert ausgeliefert, auch die älteren Seiten.

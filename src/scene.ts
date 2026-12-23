@@ -28,3 +28,6 @@ export const path: [number, number, number][] = (
 export const hiding: [number, number, number, number][] = (
   [[3112, 2900, 3468, 3110], [5252, 2830, 5366, 2905]] as const
 ).map(([l, t, r, b]) => [l / 5760, t / 3840, r / 5760, b / 3840]);
+
+/** The birds stay above this line. 0 means no birds. */
+export const skyBottom = 0.42;

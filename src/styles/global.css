@@ -14,7 +14,7 @@
   background: var(--bg);
 }
 .scene { --fg: var(--white); --bg: var(--ink); }
-html.staged { scroll-snap-type: y mandatory; scrollbar-width: none; }
+html.staged, .staged body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p, ul { margin: 0; padding: 0; }
@@ -74,8 +74,7 @@ div.scene { position: fixed; z-index: -1; overflow: hidden; --zoom: 1; --pan: 0%
 
 /* Chapters */
 .chapter { position: relative; min-height: 100svh; padding: 120px var(--edge) 72px; display: grid; align-content: safe center; }
-/* With JavaScript the chapters lie on top of each other and fade in place. The empty stops do the scrolling. */
-.staged .stop { height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; }
+/* With JavaScript the chapters lie on top of each other and fade in place. The page itself does not scroll. */
 .staged .chapter { position: fixed; inset: 0 0 auto; height: 100svh; min-height: 0; overflow: hidden auto; scrollbar-width: none; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s 0.3s; }
 .staged .chapter.active { opacity: 1; visibility: visible; transition: opacity 0.7s ease 0.3s, visibility 0s 0.3s; }
 .column { display: grid; justify-items: start; gap: 20px; max-width: 760px; }
