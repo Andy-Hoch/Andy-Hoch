@@ -1,7 +1,7 @@
 ---
 title: Mini-Racer
 kicker: Rennspiel im Browser
-summary: Spielzeugautos, die kräftig driften, quer durch Kinderzimmer, Küche und Schreibtisch-Chaos. Allein oder online mit Freunden.
+summary: "Spielzeugautos driften durch Kinderzimmer, Küche und Schreibtisch-Chaos. Du fährst allein, zu zweit an einem Bildschirm oder online mit Freunden. Spiel und Server habe ich komplett in TypeScript gebaut, zusammen mit KI-Agenten."
 tags: [TypeScript, Node.js, Docker]
 image: ../../../assets/projects/mini-racer.jpg
 imageAlt: Menü von Mini-Racer mit Auswahl von Autos und Strecken
