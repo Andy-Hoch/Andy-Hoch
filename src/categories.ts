@@ -3,6 +3,7 @@ export const categories = {
   'tag-management': { de: 'Tag Management', en: 'Tag management' },
   analytics: { de: 'Analytics', en: 'Analytics' },
   'web-development': { de: 'Webentwicklung', en: 'Web development' },
+  theology: { de: 'Theologie', en: 'Theology' },
 } as const;
 
 export type Category = keyof typeof categories;
