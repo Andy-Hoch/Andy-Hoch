@@ -46,7 +46,15 @@ const other = lang === 'de' ? 'en' : 'de';
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content={theme === 'scene' ? '#23466f' : '#fffefb'} />
-    {theme === 'scene' && <script is:inline>document.documentElement.classList.add('staged');</script>}
+    {theme === 'scene' && (
+      <script is:inline>
+        document.documentElement.classList.add('staged');
+        // Without its scripts the stage would stay empty. Then the page scrolls like any other.
+        addEventListener('error', (event) => {
+          if (event.target.tagName === 'SCRIPT') document.documentElement.classList.remove('staged');
+        }, true);
+      </script>
+    )}
     <link rel="icon" type="image/png" href="/media/favicon-96x96.png" />
   </head>
   <body>
