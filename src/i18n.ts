@@ -34,8 +34,8 @@ export const t = {
     more: { kicker: 'Coming soon', title: 'Something new.', text: "I'm still working on this. Check back soon." },
     about: {
       kicker: 'About me',
-      title: ['Technical depth.', 'Digital strategy.'],
-      text: 'I work at Credera Germany, designing tracking setups with Google Tag Manager, Ensighten and data layers. I also build web applications from the database to the interface.',
+      title: ['Technology in mind.', 'Theology at heart.'],
+      text: 'I work at Credera Germany, designing tracking setups. On the side, I build my own web applications, from the database to an intuitive interface. And because I care not only about how things work but also what they are for, I write about technology and theology on the blog.',
       cta: 'Say hi',
     },
     contactText: 'Got a question, a project or an idea? Write to me.',
@@ -70,8 +70,8 @@ export const t = {
     more: { kicker: 'Bald mehr', title: 'Hier entsteht etwas.', text: 'Daran arbeite ich noch. Schau bald wieder vorbei.' },
     about: {
       kicker: 'Über mich',
-      title: ['Technische Tiefe.', 'Digitale Strategie.'],
-      text: 'Ich arbeite bei Credera Germany und konzipiere Tracking-Setups mit Google Tag Manager, Ensighten und Data Layern. Außerdem baue ich Webanwendungen von der Datenbank bis zur Oberfläche.',
+      title: ['Technologie im Kopf.', 'Theologie im Herzen.'],
+      text: 'Ich arbeite bei Credera Germany und konzipiere Tracking-Setups. Nebenbei baue ich eigene Webanwendungen, von der Datenbank bis zur intuitiven Bedienung. Und weil mich nicht nur beschäftigt, wie Dinge funktionieren, sondern auch, wozu, schreibe ich im Blog über Technologie und Theologie.',
       cta: 'Sag Hallo',
     },
     contactText: 'Du hast eine Frage, ein Projekt oder eine Idee? Schreib mir.',
