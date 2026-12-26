@@ -189,6 +189,14 @@ dialog li a { display: flex; justify-content: space-between; align-items: center
   .slide .device.none img { max-height: 28svh; }
 }
 
+/* Low phones: smaller screenshots, so that text and buttons fit on the screen. */
+@media (max-width: 800px) and (max-height: 700px) {
+  .chapter .device.browser { width: min(100%, 34svh); }
+  .slide .bar { padding: 7px 10px; }
+  .slide .bar span { display: none; }
+  .slide .lead { font-size: 0.95rem; line-height: 1.35; }
+}
+
 @media (max-width: 800px), (max-aspect-ratio: 1) {
   .pin { --x: var(--mx) !important; --y: var(--my) !important; --stem: var(--mstem) !important; }
 }

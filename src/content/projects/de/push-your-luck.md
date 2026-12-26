@@ -1,7 +1,7 @@
 ---
 title: Push your Luck
 kicker: Multiplayer-Kartenspiel
-summary: Zieh Karte um Karte, aber eine doppelte Zahl und alles ist weg. Spiel mit Freunden in Echtzeit, ganz ohne Anmeldung.
+summary: "Noch eine Karte oder lieber aufhören? Eine doppelte Zahl, und alles ist weg. Ich habe das Spiel mit Rails und Hotwire gebaut: Alle sehen jeden Zug in Echtzeit, ganz ohne Anmeldung. Wer gerade allein ist, spielt gegen den Computer."
 tags: [Ruby on Rails, Hotwire, SQLite]
 image: ../../../assets/projects/push-it.jpg
 imageAlt: Startseite von Push your Luck mit dem Formular für ein neues Spiel
