@@ -95,7 +95,18 @@ div.scene { position: fixed; z-index: -1; overflow: hidden; --zoom: 1; --pan: 0%
 
 /* Projects */
 .project { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: clamp(28px, 5vw, 90px); }
-.chapter.project > div:first-child, .project-body { display: grid; justify-items: start; gap: 20px; }
+.chapter.projects { grid-template: max-content auto / minmax(0, 1fr); gap: 32px; padding-inline: 0; }
+/* The extra room above and below keeps the shadows of the pictures from being cut off. */
+.track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; margin-block: -80px; padding-block: 80px; overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.slide { display: grid; padding-inline: var(--edge); scroll-snap-align: start; scroll-snap-stop: always; }
+.slide .device.none img { max-height: 56svh; }
+.track-bar { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding-inline: var(--edge); }
+.track-nav { display: flex; align-items: center; gap: 14px; font-variant-numeric: tabular-nums; }
+.track-nav b { font-weight: 650; }
+html:not(.staged) .track-nav { display: none; }
+.track-nav button { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid color-mix(in srgb, var(--fg) 55%, transparent); border-radius: 50%; background: none; color: inherit; cursor: pointer; transition: background 0.2s; }
+.track-nav button[aria-disabled=true] { opacity: 0.4; cursor: default; }
+.project-body { display: grid; justify-items: start; gap: 20px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tags li, .tags a { padding: 3px 11px; border: 1px solid color-mix(in srgb, var(--fg) 40%, transparent); border-radius: 100px; font-size: 0.85rem; }
 .tags li:has(a) { padding: 0; border: 0; }
@@ -149,7 +160,7 @@ dialog li a { display: flex; justify-content: space-between; align-items: center
 
 @media (hover: hover) {
   .tags a:hover { border-color: var(--hover); }
-  .button:hover, .pin a:hover .pill, .tags a:hover { background: var(--hover); color: var(--white); color: lab(from var(--hover) calc((50 - l) * 1000) 0 0); }
+  .button:hover, .pin a:hover .pill, .tags a:hover, .track-nav button:not([aria-disabled=true]):hover { background: var(--hover); color: var(--white); color: lab(from var(--hover) calc((50 - l) * 1000) 0 0); }
   /* Links that lie directly on the photo get a solid background, because it can be light or dark there. */
   .scene .brand:hover, .scene .site-header nav > a:not(.button):hover, .menu summary:hover { background: var(--white); color: var(--ink); box-shadow: 0 0 0 9px var(--white); border-radius: 1px; clip-path: inset(-9px round 100px); }
   .pin a:hover .pill { transform: translateY(-3px); }
@@ -165,16 +176,17 @@ dialog li a { display: flex; justify-content: space-between; align-items: center
   .boat { display: none; }
   .pill { padding: 10px 14px; font-size: 0.95rem; }
   .chapter { padding-top: 84px; padding-bottom: 28px; }
-  .chapter.project, .page article.project { grid-template-columns: minmax(0, 1fr); }
+  .slide.project, .page article.project { grid-template-columns: minmax(0, 1fr); }
   .project .device { order: -1; }
-  .chapter.project { gap: 20px; }
-  .chapter.project > div:first-child, .chapter .project-body { gap: 12px; }
-  .chapter.project h2 { font-size: 2rem; }
-  .chapter.project .lead { font-size: 1rem; line-height: 1.4; }
+  .chapter.projects { gap: 16px; }
+  .slide.project { gap: 14px; }
+  .slide .project-body { gap: 12px; }
+  .slide h2 { font-size: 2rem; }
+  .slide .lead { font-size: 1rem; line-height: 1.4; }
   .closing .portrait { width: 72px; height: 72px; }
   .closing .lead { font-size: 1rem; line-height: 1.45; }
   .chapter .device.browser { justify-self: center; width: min(100%, 46svh); }
-  .chapter .device.none img { max-height: 28svh; }
+  .slide .device.none img { max-height: 28svh; }
 }
 
 @media (max-width: 800px), (max-aspect-ratio: 1) {
@@ -182,5 +194,5 @@ dialog li a { display: flex; justify-content: space-between; align-items: center
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

@@ -5,7 +5,7 @@ Lokal starten: `npm install`, dann `npm run dev` und <http://localhost:4321> öf
 | Was | Wo |
 | --- | --- |
 | Neuer Button | Datei in `src/content/pins/` kopieren und anpassen. Bis zu fünf stehen im Bild, alle im Menü. |
-| Neues Projekt | Datei in `src/content/projects/en/` und `de/`, Bild in `src/assets/projects/`. `featured: true` gibt ihm ein Kapitel auf der Startseite. |
+| Neues Projekt | Datei in `src/content/projects/en/` und `de/`, Bild in `src/assets/projects/`. `featured: true` zeigt es auf der Startseite im Kapitel „Projekte“, durch das man waagerecht blättert. |
 | Neuer Artikel | Datei in `src/content/blog/`. Mit `draft: true` nur lokal sichtbar. `categories: [analytics, web-development]` ordnet ihn beliebig vielen Kategorien zu. |
 | Neue Blog-Kategorie | Zeile in `src/categories.ts`, Name auf Deutsch und Englisch. Der Filter im Blog zeigt sie, sobald ein Artikel sie nutzt und es mindestens zwei benutzte Kategorien gibt. Danach `npm run dev` neu starten. |
 | Texte der Startseite | `src/i18n.ts` |

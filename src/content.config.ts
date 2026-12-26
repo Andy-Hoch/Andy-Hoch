@@ -40,7 +40,7 @@ const projects = defineCollection({
       frame: z.enum(['browser', 'none']).default('browser'),
       links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
       order: z.number(),
-      /** Featured projects get their own chapter on the start page. */
+      /** Featured projects are shown on the start page. */
       featured: z.boolean().default(false),
     }),
 });
