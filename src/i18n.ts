@@ -39,7 +39,7 @@ export const t = {
       text: 'I work at Credera Germany, designing tracking setups. On the side, I build my own web applications, from the database to an intuitive interface. And because I care not only about how things work but also what they are for, I write about technology and theology on the blog.',
       cta: 'Say hi',
     },
-    contactText: 'Got a question, a project or an idea? Write to me.',
+    contactText: "A question, a project or a thought on technology and theology? Write to me, I'd love to hear from you.",
     legal: [
       { label: 'Imprint', url: '/law-stuff/imprint.html' },
       { label: 'Privacy', url: '/law-stuff/privacy.html' },
@@ -76,7 +76,7 @@ export const t = {
       text: 'Ich arbeite bei Credera Germany und konzipiere Tracking-Setups. Nebenbei baue ich eigene Webanwendungen, von der Datenbank bis zur intuitiven Bedienung. Und weil mich nicht nur beschäftigt, wie Dinge funktionieren, sondern auch, wozu, schreibe ich im Blog über Technologie und Theologie.',
       cta: 'Sag Hallo',
     },
-    contactText: 'Du hast eine Frage, ein Projekt oder eine Idee? Schreib mir.',
+    contactText: 'Eine Frage, ein Projekt oder ein Gedanke zu Technologie und Theologie? Schreib mir, ich freue mich.',
     legal: [
       { label: 'Impressum', url: '/law-stuff/impressum.html' },
       { label: 'Datenschutz', url: '/law-stuff/datenschutz.html' },
