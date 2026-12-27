@@ -10,7 +10,7 @@ export const social = {
 export const t = {
   en: {
     title: 'Andreas Hoch · Tag Management Expert & Web Developer',
-    description: 'Portfolio of Andreas Hoch: tag management, analytics and web development.',
+    description: 'Andreas Hoch designs tracking setups and builds web applications. See his projects and read his thoughts on technology and theology.',
     headline: ['Tag Management Expert', '& Web Developer'],
     intro: "Hi, I'm Andy. Let's improve the internet, one step at a time.",
     skip: 'Skip to content',
@@ -47,7 +47,7 @@ export const t = {
   },
   de: {
     title: 'Andreas Hoch · Tag-Management-Experte & Webentwickler',
-    description: 'Portfolio von Andreas Hoch: Tag Management, Analytics und Webentwicklung.',
+    description: 'Andreas Hoch konzipiert Tracking-Setups und baut Webanwendungen. Hier zeigt er seine Projekte und schreibt über Technologie und Theologie.',
     headline: ['Tag-Management-Experte', '& Webentwickler'],
     intro: 'Hi, ich bin Andy. Lass uns das Internet besser machen, Schritt für Schritt.',
     skip: 'Zum Inhalt springen',
