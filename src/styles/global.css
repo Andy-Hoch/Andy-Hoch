@@ -194,6 +194,8 @@ dialog li a { display: flex; justify-content: space-between; align-items: center
   .chapter .device.browser { width: min(100%, 34svh); }
   .slide .bar { padding: 7px 10px; }
   .slide .bar span { display: none; }
+  .slide .device.none img { max-height: 25svh; }
+  .slide .tags li { padding: 2px 9px; font-size: 0.78rem; }
   .slide .lead { font-size: 0.95rem; line-height: 1.35; }
 }
 
