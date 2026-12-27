@@ -33,7 +33,6 @@ export const t = {
     filter: 'Filter by category',
     all: 'All',
     draft: 'Draft',
-    more: { kicker: 'Coming soon', title: 'Something new.', text: "I'm still working on this. Check back soon." },
     about: {
       kicker: 'About me',
       title: ['Technology in mind.', 'Theology at heart.'],
@@ -71,7 +70,6 @@ export const t = {
     filter: 'Nach Kategorie filtern',
     all: 'Alle',
     draft: 'Entwurf',
-    more: { kicker: 'Bald mehr', title: 'Hier entsteht etwas.', text: 'Daran arbeite ich noch. Schau bald wieder vorbei.' },
     about: {
       kicker: 'Über mich',
       title: ['Technologie im Kopf.', 'Theologie im Herzen.'],
