@@ -32,6 +32,8 @@ const projects = defineCollection({
     z.object({
       title: z.string(),
       kicker: z.string(),
+      /** A small label next to the kicker, for example that an app is discontinued. */
+      notice: z.string().optional(),
       summary: z.string(),
       tags: z.array(z.string()),
       image: image(),
