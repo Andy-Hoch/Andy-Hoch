@@ -8,4 +8,5 @@ image: ../../../assets/projects/citychurch-news.png
 imageAlt: citychurch News app on a phone
 frame: none
 order: 5
+featured: true
 ---

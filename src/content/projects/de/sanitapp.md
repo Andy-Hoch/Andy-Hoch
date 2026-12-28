@@ -9,4 +9,5 @@ frame: none
 links:
   - { label: Code ansehen, url: "https://github.com/Andy-Hoch/SanitApp" }
 order: 4
+featured: true
 ---
