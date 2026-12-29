@@ -131,7 +131,7 @@ html:not(.staged) .track-nav { display: none; }
 .posts small { font-size: 0.88rem; }
 
 /* Pages on paper */
-.page { max-width: 1200px; margin: auto; padding: 150px var(--edge) 90px; display: grid; gap: 22px; }
+.page { max-width: 1200px; margin: auto; padding: 150px var(--edge) 90px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
 .page.narrow { max-width: calc(44rem + 2 * var(--edge)); }
 .page article.project { display: grid; padding: 56px 0; border-top: 1px solid var(--line); }
 .page h1 + .lead { margin-bottom: 24px; }
