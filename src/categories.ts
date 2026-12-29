@@ -4,6 +4,7 @@ export const categories = {
   analytics: { de: 'Analytics', en: 'Analytics' },
   'web-development': { de: 'Webentwicklung', en: 'Web development' },
   theology: { de: 'Theologie', en: 'Theology' },
+  general: { de: 'Allgemein', en: 'General' },
 } as const;
 
 export type Category = keyof typeof categories;
