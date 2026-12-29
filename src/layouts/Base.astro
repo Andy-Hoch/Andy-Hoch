@@ -60,7 +60,7 @@ const other = lang === 'de' ? 'en' : 'de';
   <body>
     <a class="skip" href="#content">{t[lang].skip}</a>
     <slot name="backdrop" />
-    <Header lang={lang} alternate={alternate} />
+    <Header lang={lang} alternate={alternate} sound={theme === 'scene'} />
     <main id="content"><slot /></main>
     {theme === 'paper' && <Footer lang={lang} />}
     <ContactDialog lang={lang} />

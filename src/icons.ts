@@ -9,6 +9,8 @@ export const icons = {
   arrow: 'M7 17L17 7M8 7h9v9',
   left: 'M15 5l-7 7 7 7',
   right: 'M9 5l7 7-7 7',
+  sound: 'M3 10v4M7.5 7v10M12 3v18M16.5 7v10M21 10v4',
+  silent: 'M3 10v4M7.5 7.5v9M12 12v9M12 3v4M16.5 7v5M21 10v4M3 3l18 18',
   close: 'M6 6l12 12M18 6L6 18',
 } as const;
 

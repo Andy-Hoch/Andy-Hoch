@@ -11,6 +11,7 @@ Lokal starten: `npm install`, dann `npm run dev` und <http://localhost:4321> öf
 | Texte der Startseite | `src/i18n.ts` |
 | Anderes Hintergrundbild | `src/assets/scene.jpg` ersetzen (mindestens 2400 px breit). Danach die Positionen in `src/content/pins/` (Prozent des Bildes) und `src/scene.ts` (Ausschnitt, Weg der Wanderer, Himmel für die Vögel) anpassen. `src/assets/scene-water.png` markiert das Wasser in Weiß; ohne die Datei gibt es keine Wellen. |
 | Neues Kapitel auf der Startseite | In `src/components/Home.astro` einen Block `<div class="stop" id="name">` kopieren. Ein Button mit `target: "#name"` blendet es ein. |
+| Geräusche der Startseite | `levels` am Anfang von `src/scripts/soundscape.ts` regelt jedes Geräusch einzeln, `0` lässt es weg. Die Gesamtlautstärke ist `VOLUME` in `src/scripts/sound.ts`. |
 | Neues Icon | `src/icons.ts` |
 
 Deutsch ist die Standardsprache und liegt unter `/`, Englisch unter `/en/`. Ist der Browser auf Englisch gestellt, öffnet sich automatisch die englische Seite, außer jemand hat die Sprache oben rechts selbst gewählt. Artikel erscheinen nur in der Sprache, in der sie geschrieben sind.
