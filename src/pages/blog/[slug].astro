@@ -15,8 +15,7 @@ const { Content } = await render(post);
   <article class="page narrow">
     <p><a class="back" href={`${root(lang)}blog/`}>← {t[lang].backToBlog}</a></p>
     <h1>{title}</h1>
-    <p class="lead"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time></p>
-    {own.length > 0 && <ul class="tags">{own.map((name) => <li><a href={`${root(lang)}blog/#${name}`}>{categories[name][lang]}</a></li>)}</ul>}
+    <p class="lead"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time>{own.map((name) => <>{" · "}<a href={`${root(lang)}blog/#${name}`}>{categories[name][lang]}</a></>)}</p>
     <div class="prose"><Content /></div>
   </article>
 </Base>
