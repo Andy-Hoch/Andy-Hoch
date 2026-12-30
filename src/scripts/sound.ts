@@ -5,7 +5,7 @@
  */
 import { soundscape } from './soundscape';
 
-const VOLUME = 3;
+const VOLUME = 1.5;
 /** The browser calls back only a few times per second, so events are planned this many seconds ahead. */
 const AHEAD = 1.5;
 
