@@ -100,6 +100,8 @@ const cloud = 'M0 40c-26 0-34-30-8-36 2-26 40-34 54-14 18-22 58-14 62 12 30-4 40
 </div>
 <style is:inline set:html={`:root { --fx: ${focus.x}; --fy: ${focus.y}; }`}></style>
 <script>
+  // Bundled with the camera: both need loop.ts, which would otherwise be a file of its own that loads late.
+  import '../scripts/camera';
   import { startWater } from '../scripts/water';
   import { startHikers } from '../scripts/hikers';
   import { startBirds } from '../scripts/birds';

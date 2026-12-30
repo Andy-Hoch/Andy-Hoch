@@ -25,7 +25,7 @@ const other: Lang = lang === 'de' ? 'en' : 'de';
         <li class="language"><a href={alternate} hreflang={other} lang={other} data-language={other}>{s.switchTo}</a></li>
       </ul>
     </details>
-    <a href={alternate} hreflang={other} lang={other} data-language={other} aria-label={s.switchTo}>{other.toUpperCase()}</a>
+    <a href={alternate} hreflang={other} lang={other} data-language={other} aria-label={`${other.toUpperCase()} – ${s.switchTo}`}>{other.toUpperCase()}</a>
     <a class="button small" href={`mailto:${s.email}`} data-contact>{s.contact}</a>
   </nav>
 </header>

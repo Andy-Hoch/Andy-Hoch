@@ -33,6 +33,10 @@ const look = [-0.9, 0.9, -0.3];
       <p class="lead">{s.intro}</p>
     </div>
   </section></div>
+  <script is:inline>
+    // Shows the first chapter right away instead of waiting for camera.ts. Links like "#blog" open another one.
+    if (!location.hash) document.querySelector('.hero').classList.add('active');
+  </script>
 
   <div class="stop" id="blog"><section class="chapter" data-look="0.5" data-zoom="1.25" data-shade="1">
     <div class="column">
@@ -46,7 +50,7 @@ const look = [-0.9, 0.9, -0.3];
   <div class="stop" id="projects"><section class="chapter projects" aria-label={s.projects} data-look={look[0]} data-zoom="1.35" data-shade="1">
     <div class="track">
       {projects.map((project, i) => (
-        <article class="slide project" data-look={look[i % look.length]}><ProjectBody project={project} /><DeviceFrame project={project} /></article>
+        <article class="slide project" data-look={look[i % look.length]}><ProjectBody project={project} /><DeviceFrame project={project} fetchpriority="low" /></article>
       ))}
     </div>
     <div class="track-bar">
@@ -72,4 +76,3 @@ const look = [-0.9, 0.9, -0.3];
     <Footer lang={lang} />
   </section></div>
 </Base>
-<script src="../scripts/camera.ts"></script>
