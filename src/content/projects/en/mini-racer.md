@@ -6,6 +6,7 @@ tags: [TypeScript, Node.js, Docker]
 image: ../../../assets/projects/mini-racer.jpg
 imageAlt: Mini-Racer menu with a choice of cars and tracks
 links:
+  - { label: Play now, url: "https://racer.andy-hoch.me" }
   - { label: View code, url: "https://github.com/Andy-Hoch/Mini-Racer" }
 order: 2
 featured: true
