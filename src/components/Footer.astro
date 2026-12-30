@@ -1,0 +1,9 @@
+---
+import { social, t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const s = t[Astro.props.lang];
+---
+<footer class="site-footer">
+  <a href={social.linkedin}>LinkedIn</a><a href={social.github}>GitHub</a>
+  {s.legal.map((l) => <a href={l.url}>{l.label}</a>)}
+</footer>

@@ -1,0 +1,8 @@
+label:
+  en: Blog
+  de: Blog
+target: "#blog"
+icon: pen
+order: 1
+desktop: { x: 16, y: 38, stem: 13 }
+mobile: { x: 58, y: 34, stem: 12 }
