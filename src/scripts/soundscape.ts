@@ -6,7 +6,7 @@
  */
 
 /** How loud each sound is. Set one to 0 to leave it out. */
-export const levels = { wind: 0.6, water: 0.75, cowbells: 1.4, birds: 1, crickets: 1, church: 1 };
+export const levels = { wind: 0.6, water: 0.75, cowbells: 1.1, birds: 1, crickets: 1, church: 1 };
 
 const between = (min: number, max: number) => min + Math.random() * (max - min);
 const pick = <T>(list: readonly T[]) => list[Math.floor(Math.random() * list.length)];
