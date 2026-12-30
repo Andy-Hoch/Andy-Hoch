@@ -6,20 +6,23 @@
  */
 
 /** How loud each sound is. Set one to 0 to leave it out. */
-export const levels = { wind: 0.6, water: 0.75, cowbells: 1.1, birds: 1, crickets: 1, church: 1 };
+export const levels = { wind: 0.6, water: 0.65, cowbells: 1.1, birds: 1, crickets: 1, church: 1 };
 
 const between = (min: number, max: number) => min + Math.random() * (max - min);
 const pick = <T>(list: readonly T[]) => list[Math.floor(Math.random() * list.length)];
 
 /** Four cows on the slopes: pitch of the bell, side from -1 (left) to 1 (right), nearness. */
 const cows = [
-  { hz: 512, side: 0.7, near: 1 },
-  { hz: 604, side: 0.35, near: 0.6 },
-  { hz: 431, side: -0.55, near: 0.5 },
-  { hz: 688, side: -0.15, near: 0.35 },
+  { hz: 640, side: 0.7, near: 1 },
+  { hz: 760, side: 0.35, near: 0.6 },
+  { hz: 540, side: -0.55, near: 0.5 },
+  { hz: 880, side: -0.15, near: 0.35 },
 ];
-/** Overtones as [pitch, loudness, seconds until silent]. Forged cowbells sound short and rough, cast church bells long. */
-const cowbell = [[1, 1, 0.5], [1.52, 0.7, 0.38], [2.27, 0.5, 0.26], [3.18, 0.3, 0.17], [4.41, 0.2, 0.1], [5.9, 0.1, 0.06]];
+/**
+ * Overtones as [pitch, loudness, seconds until silent]. The long ringing is what makes a bell sound like
+ * metal, short tones sound like wood. Pairs that lie close together make it shimmer.
+ */
+const cowbell = [[1, 0.8, 3.2], [1.006, 0.45, 2.9], [2.03, 0.5, 2.3], [2.74, 0.6, 1.9], [2.757, 0.35, 1.7], [4.1, 0.3, 1.1], [5.42, 0.28, 0.8], [7.9, 0.14, 0.35]];
 const churchBell = [[0.5, 0.6, 7], [1, 0.8, 5.5], [1.19, 0.5, 4], [1.5, 0.25, 3], [2, 0.6, 3], [2.51, 0.15, 1.8], [3.01, 0.15, 1.3]];
 
 export function soundscape(ctx: BaseAudioContext, output: AudioNode) {
@@ -155,13 +158,13 @@ export function soundscape(ctx: BaseAudioContext, output: AudioNode) {
     const cow = pick(cows);
     const spot = place(cow.side + between(-0.08, 0.08), cow.near);
     // Metal sounds duller from afar.
-    const air = filter('lowpass', 1200 + 2600 * cow.near, 0.3, spot);
+    const air = filter('lowpass', 2800 + 5200 * cow.near, 0.3, spot);
     const steps = 2 + Math.floor(Math.random() * 6);
     let last: OscillatorNode;
     for (let i = 0; i < steps; i++) {
-      const volume = 0.02 * (0.35 + 0.65 * cow.near) * between(0.45, 1) * levels.cowbells;
+      const volume = 0.0105 * (0.35 + 0.65 * cow.near) * between(0.45, 1) * levels.cowbells;
       // The clapper hits the two sides of the bell in turn, and they never sound quite alike.
-      last = strike(air, at, cowbell, cow.hz * (i % 2 ? 1.012 : 1), volume);
+      last = strike(air, at, cowbell, cow.hz * (i % 2 ? 1.003 : 1), volume);
       at += pick([between(0.24, 0.4), between(0.5, 0.95)]);
     }
     release(last!, spot);
