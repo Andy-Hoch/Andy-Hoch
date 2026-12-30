@@ -13,10 +13,10 @@ const pick = <T>(list: readonly T[]) => list[Math.floor(Math.random() * list.len
 
 /** Four cows on the slopes: pitch of the bell, side from -1 (left) to 1 (right), nearness. */
 const cows = [
-  { hz: 640, side: 0.7, near: 1 },
-  { hz: 760, side: 0.35, near: 0.6 },
-  { hz: 540, side: -0.55, near: 0.5 },
-  { hz: 880, side: -0.15, near: 0.35 },
+  { hz: 570, side: 0.7, near: 1 },
+  { hz: 675, side: 0.35, near: 0.6 },
+  { hz: 480, side: -0.55, near: 0.5 },
+  { hz: 785, side: -0.15, near: 0.35 },
 ];
 /**
  * Overtones as [pitch, loudness, seconds until silent]. The long ringing is what makes a bell sound like
