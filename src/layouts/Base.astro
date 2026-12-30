@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/inter-tight/wght.css';
+import font from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -35,6 +36,7 @@ const other = lang === 'de' ? 'en' : 'de';
         }
       </script>
     )}
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
