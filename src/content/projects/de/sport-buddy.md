@@ -8,6 +8,6 @@ imageAlt: Sport Buddy auf einem Handy mit einer Liste von Sportarten
 frame: none
 links:
   - { label: Code ansehen, url: "https://github.com/Andy-Hoch/Sport-Buddy" }
-order: 3
+order: 4
 featured: true
 ---

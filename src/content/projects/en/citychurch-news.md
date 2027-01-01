@@ -7,6 +7,6 @@ tags: [Figma, Bravo Studio, Airtable, OneSignal]
 image: ../../../assets/projects/citychurch-news.png
 imageAlt: citychurch News app on a phone
 frame: none
-order: 5
+order: 6
 featured: true
 ---

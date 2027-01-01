@@ -8,6 +8,6 @@ imageAlt: Start page of Push your Luck with the form for starting a new game
 links:
   - { label: Play now, url: "https://push.andy-hoch.me" }
   - { label: View code, url: "https://github.com/Andy-Hoch/push-it" }
-order: 1
+order: 3
 featured: true
 ---
