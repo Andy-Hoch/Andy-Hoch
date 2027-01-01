@@ -4,7 +4,6 @@ description: Meine Gedanken zu der Frage, warum man heute noch einen Blog anfang
 date: 2027-01-01
 lang: de
 categories: [general]
-draft: true
 
 ---
 
