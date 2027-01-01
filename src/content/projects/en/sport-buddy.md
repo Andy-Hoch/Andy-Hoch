@@ -8,6 +8,6 @@ imageAlt: Sport Buddy on a phone with a list of sports
 frame: none
 links:
   - { label: View code, url: "https://github.com/Andy-Hoch/Sport-Buddy" }
-order: 3
+order: 4
 featured: true
 ---

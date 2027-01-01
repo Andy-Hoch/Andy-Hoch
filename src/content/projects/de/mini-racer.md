@@ -8,6 +8,6 @@ imageAlt: Menü von Mini-Racer mit Auswahl von Autos und Strecken
 links:
   - { label: Jetzt spielen, url: "https://racer.andy-hoch.me" }
   - { label: Code ansehen, url: "https://github.com/Andy-Hoch/Mini-Racer" }
-order: 2
+order: 1
 featured: true
 ---
