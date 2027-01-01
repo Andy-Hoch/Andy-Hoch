@@ -148,6 +148,10 @@ html:not(.staged) .track-nav { display: none; }
 .prose ul { list-style: disc; padding-left: 1.3em; }
 .prose blockquote { margin-inline: 0; padding-left: 1.2em; border-left: 4px solid var(--accent); }
 .prose pre { padding: 18px 20px; border-radius: 14px; overflow-x: auto; font-size: 0.92rem; }
+#share { margin-top: 48px; }
+#share p { margin-bottom: 8px; text-wrap: pretty; }
+/* Looks like an entry of the header menu. */
+#share button { display: flex; align-items: center; gap: 8px; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 0.92rem; font-weight: 500; cursor: pointer; }
 
 .site-footer { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 24px var(--edge); font-size: 0.9rem; }
 /* The footer keeps its own row, so long texts push it down instead of covering it. */
@@ -171,7 +175,7 @@ dialog li a { display: flex; justify-content: space-between; align-items: center
   .scene .brand:hover, .scene .site-header nav > a:not(.button):hover, .menu summary:hover { background: var(--white); color: var(--ink); box-shadow: 0 0 0 9px var(--white); border-radius: 1px; clip-path: inset(-9px round 100px); }
   .pin a:hover .pill { transform: translateY(-3px); }
   .visit:hover svg { transform: translate(3px, -3px); }
-  .posts a:hover strong, html:not(.scene) .site-header nav > a:not(.button):hover, .site-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .posts a:hover strong, html:not(.scene) .site-header nav > a:not(.button):hover, .site-footer a:hover, #share button:hover { text-decoration: underline; text-underline-offset: 4px; }
   .menu li a:hover { background: rgb(19 30 32 / 0.07); }
 }
 
