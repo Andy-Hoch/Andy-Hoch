@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import { categories } from '../../categories';
 import { formatDate, isVisible, root, t } from '../../i18n';
 export async function getStaticPaths() {
@@ -17,5 +18,27 @@ const { Content } = await render(post);
     <h1>{title}</h1>
     <p class="lead"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time>{own.map((name) => <>{" · "}<a href={`${root(lang)}blog/#${name}`}>{categories[name][lang]}</a></>)}</p>
     <div class="prose"><Content /></div>
+    <div id="share" data-title={title} data-copied={t[lang].linkCopied} hidden>
+      <p>{t[lang].shareIntro}</p>
+      <button type="button"><Icon name="share" /><span aria-live="polite">{t[lang].share}</span></button>
+    </div>
   </article>
 </Base>
+<script>
+  // Opens the share menu of the browser. Browsers without one copy the link instead.
+  const share = document.querySelector<HTMLElement>('#share')!;
+  const label = share.querySelector('span')!;
+  const text = label.textContent;
+  const { title, copied } = share.dataset;
+  const { href: url } = document.querySelector<HTMLLinkElement>('link[rel=canonical]')!;
+  const canShare = 'share' in navigator;
+  share.querySelector('button')!.addEventListener('click', async () => {
+    try {
+      if (canShare) return await navigator.share({ title, url });
+      await navigator.clipboard.writeText(url);
+      label.textContent = copied!;
+      setTimeout(() => { label.textContent = text; }, 2000);
+    } catch { /* The reader closed the menu or the browser said no. */ }
+  });
+  share.hidden = !canShare && !navigator.clipboard;
+</script>

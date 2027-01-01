@@ -34,6 +34,9 @@ export const t = {
     filter: 'Filter by category',
     all: 'All',
     draft: 'Draft',
+    shareIntro: "If you enjoyed this post, I'd be happy if you shared it with friends or colleagues!",
+    share: 'Share blog post',
+    linkCopied: 'Link copied',
     about: {
       kicker: 'About me',
       title: ['Technology in mind.', 'Theology at heart.'],
@@ -72,6 +75,9 @@ export const t = {
     filter: 'Nach Kategorie filtern',
     all: 'Alle',
     draft: 'Entwurf',
+    shareIntro: 'Wenn dir dieser Post gefallen hat, dann freue ich mich, wenn du den Post mit Freunden oder Kollegen teilst!',
+    share: 'Blogpost teilen',
+    linkCopied: 'Link kopiert',
     about: {
       kicker: 'Über mich',
       title: ['Technologie im Kopf.', 'Theologie im Herzen.'],

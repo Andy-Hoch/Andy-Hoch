@@ -11,6 +11,7 @@ export const icons = {
   right: 'M9 5l7 7-7 7',
   sound: 'M3 10v4M7.5 7v10M12 3v18M16.5 7v10M21 10v4',
   silent: 'M3 10v4M7.5 7.5v9M12 12v9M12 3v4M16.5 7v5M21 10v4M3 3l18 18',
+  share: 'M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1',
   close: 'M6 6l12 12M18 6L6 18',
 } as const;
 
