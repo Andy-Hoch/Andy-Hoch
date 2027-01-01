@@ -30,7 +30,7 @@ Er hätte das weglassen können um sich in besserem Licht dastehen zu lassen. Da
 
 Die Tech-Branche – genau wie die Kirchen – predigt. Sie hat Propheten, Bekehrungsgeschichten und ein Jüngstes Gericht namens Superintelligenz, wahlweise mit Erlösung (Stichwort “Age of Abundance” und “Universal Epic Income”) oder Auslöschung. Sie hat eine komplette Eschatologie und ahnt nicht einmal, dass es dafür ein Wort gibt.
 
-Viele Kirchen wiederum warnen. Erst gründen sie eine Gremium, und wenn dann ein Papier vorlegt, ist das Thema, um das es ging, schon Schnee von gestern. Manche Kirchen machen es umgekehrt: Sie kaufen erst die LED-Wand und fragen dann nie, was die LED-Wand mit dem Gottesdienst macht. Ich habe selbst jahrelang die digitale Infrastruktur einer Gemeinde verantwortet. Ich nehme mich da nicht aus. Das “Wie?” ist oft einfacher zu beantworten als das “Warum?” oder “Wozu?”.
+Viele Kirchen wiederum warnen. Erst gründen sie ein Gremium, und wenn dann ein Papier vorliegt, ist das Thema, um das es ging, schon Schnee von gestern. Manche Kirchen machen es umgekehrt: Sie kaufen erst die LED-Wand und fragen dann nie, was die LED-Wand mit dem Gottesdienst macht. Ich habe selbst jahrelang die digitale Infrastruktur einer Gemeinde verantwortet. Ich nehme mich da nicht aus. Das “Wie?” ist oft einfacher zu beantworten als das “Warum?” oder “Wozu?”.
 
 Dabei müsste gerade die Kirche es besser wissen. Gutenbergs Technik druckte Ablassbriefe, Jahrzehnte bevor sie Luthers Kritik am Ablasshandel druckte. Erst das Geschäft, dann der Protest, beides mit innovativen, beweglichen Lettern. Wer daraus schließt, Technik sei neutral, hat nicht aufgepasst. Was mit Künstlicher Intelligenz passieren wird, das dürfen wir wohl in den kommenden Monaten und Jahren live miterleben.
 
